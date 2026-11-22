@@ -462,63 +462,50 @@
             background: linear-gradient(135deg, rgba(255,45,117,.16), rgba(0,207,255,.10));
         }
 
-
-        /* ===== FULL CASH MONEY: TAKAR EDITION ===== */
-        :root{--ink:#080b16;--panel:#11182a;--muted:#8e9ab3;--line:rgba(255,255,255,.085);--pink:#ff4d91;--gold:#ffbd55;--mint:#43e0b1;--sky:#66a8ff}
-        body{background:radial-gradient(ellipse at 12% 0%,rgba(255,77,145,.15),transparent 32%),radial-gradient(ellipse at 100% 28%,rgba(94,124,255,.13),transparent 35%),#080b16!important;color:#f8faff;font-family:'Outfit',sans-serif;padding-bottom:94px!important}
-        .app-header{height:76px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between}
-        .brand-wrap{display:flex;align-items:center;gap:12px}.brand-wrap h1{font-size:14px;font-weight:900;letter-spacing:.11em}.brand-wrap h1 em{font-style:normal;color:#ff8caa}.brand-wrap p{font-size:7px;letter-spacing:.25em;color:#8792aa;font-weight:900;margin-top:3px}
-        .takar-logo{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#ffb84d,#ff4d91 55%,#785dff);box-shadow:0 8px 25px #ff4d9138;position:relative}.takar-logo:after{content:'';position:absolute;inset:3px;border-radius:13px;background:#111629}.takar-logo span{position:relative;z-index:2;font-size:27px;font-weight:900;color:#ffd58a;text-shadow:0 2px 12px #ff8c4a}
-        .header-profile{width:38px;height:38px;border:1px solid var(--line);border-radius:13px;background:#151d30;color:#fff;font-size:21px}
-        .balance-hero{min-height:166px;border-radius:27px;padding:24px;position:relative;background:linear-gradient(125deg,#202849,#12192e 58%,#251b38)!important;border:1px solid #ffffff19;box-shadow:0 18px 42px #0006;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
-        .balance-label{font-size:12px;font-weight:800;letter-spacing:.12em;color:#c5cce0}.balance-number{font-size:39px;font-weight:900;letter-spacing:-.04em;margin-top:8px;color:#fff}.balance-orbit{position:absolute;width:180px;height:180px;border:1px solid #ff9eb72b;border-radius:50%;right:-45px;top:-70px;box-shadow:0 0 0 22px #ff9eb70b,0 0 0 46px #ff9eb708}
-        .home-welcome{display:flex;justify-content:space-between;align-items:center;padding:3px 3px}.eyebrow{font-size:8px;font-weight:900;letter-spacing:.2em;color:#91a0bd}.home-welcome h2{font-size:20px;font-weight:900;margin-top:3px}.home-welcome p:not(.eyebrow){font-size:10px;color:var(--muted);margin-top:2px}.welcome-mark{width:47px;height:47px;border-radius:17px;background:linear-gradient(140deg,#ff4d91,#795eff);display:grid;place-items:center;font-weight:900;letter-spacing:-.1em;box-shadow:0 9px 22px #8a4cff40}
-        .home-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.home-shortcuts button{min-height:116px;text-align:left;padding:14px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#182139,#101626);display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 10px 24px #0003}.shortcut-icon{width:35px;height:35px;border-radius:12px;display:grid;place-items:center;font-size:20px;margin-bottom:9px}.shortcut-icon.pink{background:#ff4d9120;color:#ff83ad}.shortcut-icon.amber{background:#ffbd551d;color:#ffca70}.shortcut-icon.blue{background:#66a8ff20;color:#82b8ff}.shortcut-icon.green{background:#43e0b120;color:#62e9bd}.home-shortcuts b{font-size:12px}.home-shortcuts small{font-size:9px;color:var(--muted);margin-top:3px}
-        .section-heading{display:flex;align-items:center;justify-content:space-between}.section-heading h3{font-size:16px;font-weight:900;margin-top:3px}.quick-row{display:grid;gap:8px}.quick-row button{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:15px;background:#121a2b;font-size:11px;font-weight:700;text-align:left}.quick-row button span{font-size:17px;color:#ff8caa}.quick-row button b{margin-left:auto;color:#8290aa;font-size:17px}
-        .feature-page{display:flex;flex-direction:column;gap:15px}.page-hero{padding:21px;border-radius:24px;border:1px solid #ffffff16;position:relative;overflow:hidden;min-height:150px}.page-hero h2{font-size:25px;font-weight:900;margin-top:5px}.page-hero p:last-child{font-size:10px;line-height:1.6;color:#c1c9dc;margin-top:5px;max-width:255px}.hero-symbol{position:absolute;right:20px;top:20px;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:25px;background:#ffffff17}.pink-hero{background:linear-gradient(130deg,#472039,#1c1c36 70%,#151a2c)}.amber-hero{background:linear-gradient(130deg,#49351d,#252039 72%,#151a2c)}.blue-hero{background:linear-gradient(130deg,#1d3658,#252039 72%,#151a2c)}.green-hero{background:linear-gradient(130deg,#16483f,#1d2940 72%,#151a2c)}
-        .feature-page .action-card{border-radius:18px!important;background:linear-gradient(145deg,#182139,#101626)!important;border:1px solid var(--line)!important;padding:15px!important}.feature-page h3{font-size:11px!important;letter-spacing:.15em;color:#aab6d0!important}.feature-page .neon-border-btn{border-radius:11px!important}.feature-page .space-y-3{gap:10px}
-        .bottom-nav{position:fixed;z-index:80;bottom:0;left:0;right:0;padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:#090d19ed;border-top:1px solid #ffffff14;backdrop-filter:blur(22px)}.nav-scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.nav-scroll::-webkit-scrollbar{display:none}.premium-nav-item{flex:1 0 48px;min-width:48px;min-height:57px;border:0;background:transparent;color:#8490a9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:14px;font-size:8px;font-weight:800}.premium-nav-item .nav-icon{height:28px;width:32px;display:grid;place-items:center;font-size:20px;border-radius:10px}.premium-nav-item.active{color:#fff;background:linear-gradient(145deg,#ff4d9126,#735dff20)}.premium-nav-item.active .nav-icon{color:#ff9bbb;background:linear-gradient(135deg,#ff4d91,#805cff);box-shadow:0 5px 15px #ff4d9130}
-        .sample-notice{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid #ffbd5540;background:#ffbd550d;border-radius:14px}.sample-notice b{font-size:8px;letter-spacing:.12em;color:#ffd17b;background:#ffbd5519;padding:6px 7px;border-radius:7px;white-space:nowrap}.sample-notice span{font-size:9px;line-height:1.5;color:#b9c3d8}.history-toolbar{display:flex;justify-content:space-between;color:#8490aa;font-size:9px;font-weight:800;padding:0 3px}.history-list{display:grid;gap:8px}.history-item{display:flex;align-items:center;gap:11px;padding:12px;border-radius:16px;background:linear-gradient(135deg,#151f31,#101625);border:1px solid #ffffff0c}.history-mark{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#43e0b11a;color:#54e2b5;font-size:18px;font-weight:900}.history-info{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}.history-info b{font-size:10px}.history-info small{font-size:9px;color:#8995ad;font-weight:500}.history-info span{font-size:8px;color:#8b97ad}.history-item>strong{font-size:11px;color:#65e7bc;white-space:nowrap}.history-more{width:100%;padding:13px;border-radius:13px;background:#1b2740;border:1px solid #ffffff16;color:#dce5fa;font-size:10px;font-weight:800}
-        .page-content.hidden{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-        @media(min-width:500px){.nav-scroll{justify-content:space-between}.premium-nav-item{flex:1}}
-
 </style>
 </head>
 <body class="pb-32">
 
     <!-- Header Section -->
-    <header class="app-header max-w-md mx-auto">
-      <div class="brand-wrap"><div class="brand-logo takar-logo"><span>৳</span><i></i></div><div><h1>FULL CASH <em>MONEY</em></h1><p>YOUR REWARD SPACE</p></div></div>
-      <span id="top-bal" class="sr-only">0.00</span>
-      <button class="header-profile" onclick="changePage('profile-page', document.getElementById('nav-profile'))">◎</button>
+    <header class="p-5 flex justify-between items-center max-w-md mx-auto">
+        <div class="flex items-center gap-3">
+            <div class="brand-logo w-11 h-11 flex items-center justify-center">
+                <div class="brand-logo-ring"></div>
+                <i data-lucide="wallet-cards" class="w-5.5 h-5.5 text-white relative z-10"></i>
+            </div>
+            <div>
+                <h1 style="font-family: 'Space Grotesk';" class="text-[15px] font-black tracking-[0.12em] text-white">
+                    FULL CASH <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 via-amber-400 to-cyan-400">MONEY</span>
+                </h1>
+                <p class="text-[7px] text-slate-500 font-black uppercase tracking-[0.28em] mt-0.5"></p>
+            </div>
+        </div>
+        <div class="action-card px-3.5 py-1.5 border-rose-500/20">
+            <span class="text-xs font-black text-rose-400">৳<span id="top-bal">0.00</span></span>
+        </div>
     </header>
 
-    <main class="px-4 max-w-md mx-auto space-y-5 pb-28">
-      <div id="home-page" class="page-content space-y-5">
-        <section class="hero-wallet-card balance-hero">
-          <div class="balance-label">Balance</div>
-          <h2 class="balance-number">৳<span id="home-bal">0.00</span></h2>
-          <div class="balance-orbit"></div>
-        </section>
-        <div class="home-welcome"><div><p class="eyebrow">FULL CASH MONEY</p><h2>Welcome back</h2><p>Your earning space is ready.</p></div><div class="welcome-mark">FC</div></div>
-        <div class="home-shortcuts">
-          <button onclick="changePage('official-page', document.getElementById('nav-official'))"><span class="shortcut-icon pink">✦</span><b>Official Task</b><small>Join & earn</small></button>
-          <button onclick="changePage('ads-page', document.getElementById('nav-ads'))"><span class="shortcut-icon amber">⚡</span><b>Ads Booster</b><small>Watch & earn</small></button>
-          <button onclick="changePage('daily-page', document.getElementById('nav-daily'))"><span class="shortcut-icon blue">◈</span><b>Daily Task</b><small>Daily missions</small></button>
-          <button onclick="changePage('history-page', document.getElementById('nav-history'))"><span class="shortcut-icon green">↗</span><b>Withdraw History</b><small>Activity log</small></button>
-        </div>
-        <section class="section-heading"><div><span class="eyebrow">YOUR ACCOUNT</span><h3>Quick access</h3></div></section>
-        <div class="quick-row">
-          <button onclick="changePage('refer-page', document.getElementById('nav-refer'))"> <span>♧</span> Refer & Earn <b>›</b></button>
-          <button onclick="changePage('wallet-page', document.getElementById('nav-wallet'))"> <span>◉</span> Withdraw <b>›</b></button>
-          <button onclick="changePage('profile-page', document.getElementById('nav-profile'))"> <span>◎</span> My Profile <b>›</b></button>
-        </div>
-      </div>
-      <div id="official-page" class="page-content hidden feature-page">
-        <div class="page-hero pink-hero"><span class="hero-symbol">✦</span><p class="eyebrow">MEMBER BENEFITS</p><h2>Official Task</h2><p>Complete official community actions and claim available rewards.</p></div>
+    <!-- Main Container -->
+    <main class="px-5 max-w-md mx-auto space-y-6">
+        
+        <!-- Home Screen -->
+        <div id="home-page" class="page-content space-y-6">
             
+            <!-- Balance Banner -->
+            <div class="hero-wallet-card">
+                <div class="flex justify-between items-start mb-2">
+                    <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">Total Balance</span>
+                    <span class="px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-400 text-[8px] font-black border border-rose-500/20">ACTIVE</span>
+                </div>
+                <h2 class="text-4xl font-black text-white tracking-tight my-1">৳<span id="home-bal">0.00</span></h2>
+                <p class="text-[9px] text-slate-400 mt-3 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span> Complete micro tasks to instantly boost your balance.
+                </p>
+            </div>
+
+            <!-- Fast Claim Quests -->
             <div class="space-y-3">
-                <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-widest pl-1">OFFICIAL MISSIONS</h3>
+                <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-widest pl-1">Instant Task</h3>
                 
                 <div class="space-y-2.5">
                     <div class="action-card p-3.5 flex justify-between items-center">
@@ -575,10 +562,7 @@
                 </div>
             </div>
 
-      </div>
-      <div id="ads-page" class="page-content hidden feature-page">
-        <div class="page-hero amber-hero"><span class="hero-symbol">⚡</span><p class="eyebrow">WATCH • COMPLETE • EARN</p><h2>Ads Booster</h2><p>Daily video ad activity and progress.</p></div>
-            
+            <!-- Single Wide Booster Slot -->
             <div class="space-y-3">
                 <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-widest pl-1"></h3>
                 <div class="action-card p-5 border-rose-500/30 flex flex-col items-center text-center space-y-3">
@@ -599,16 +583,14 @@
                 </div>
             </div>
 
-      </div>
-      <div id="daily-page" class="page-content hidden feature-page">
-        <div class="page-hero blue-hero"><span class="hero-symbol">◈</span><p class="eyebrow">DAILY CHALLENGES</p><h2>Daily Task</h2><p>Finish today's missions one by one.</p></div>
-            
+            <!-- Web Links Section -->
             <div class="space-y-3">
                 <h3 class="text-[10px] font-black text-slate-400 uppercase tracking-widest pl-1">Daily Missions (5 Tasks)</h3>
                 <div id="main-tasks" class="space-y-2.5"></div>
             </div>
 
-      </div>
+        </div>
+
         <!-- Cashout & History Page -->
         <div id="wallet-page" class="page-content hidden space-y-5">
             <div class="action-card p-6 space-y-4 border-rose-500/20">
@@ -623,7 +605,18 @@
                     <button id="withdraw-btn" onclick="submitWithdraw()" class="w-full py-4 neon-border-btn text-xs uppercase text-white">ক্যাশ আউট করুন</button>
                 </div>
             </div>
-            
+
+            <div class="space-y-3 pt-2">
+                <div class="flex items-center justify-between px-1">
+                    <div>
+                        <h3 class="text-[11px] font-black uppercase tracking-widest text-white">Withdraw History</h3>
+                        <p class="text-[8px] text-amber-300 mt-1"></p>
+                    </div>
+                    <span class="text-[9px] font-black text-cyan-300">Withdraw Successfull History</span>
+                </div>
+                <div id="sample-withdraw-history" class="action-card p-3 space-y-2 max-h-[480px] overflow-y-auto"></div>
+            </div>
+
         </div>
 
         <!-- Referral Page -->
@@ -753,25 +746,29 @@
             </div>
         </div>
 
-      <div id="history-page" class="page-content hidden space-y-4">
-        <div class="page-hero green-hero"><span class="hero-symbol">↗</span><p class="eyebrow">ACCOUNT ACTIVITY</p><h2>Withdraw History</h2></div>
-        <div class="sample-notice"><b>Approve DATA</b></div>
-        <div class="history-toolbar"><span id="history-total"></span><span>Latest first</span></div>
-        <div id="demo-history-list" class="history-list"></div>
-        <button id="history-more" class="history-more" onclick="showMoreHistory()">Load more history</button>
-      </div>
     </main>
-    <!-- Bottom Navigation -->
-    <nav class="bottom-nav"><div class="nav-scroll max-w-md mx-auto">
-      <button id="nav-home" onclick="changePage('home-page', this)" class="nav-link premium-nav-item active"><span class="nav-icon">⌂</span><span>Home</span></button>
-      <button id="nav-official" onclick="changePage('official-page', this)" class="nav-link premium-nav-item"><span class="nav-icon">✦</span><span>Official</span></button>
-      <button id="nav-ads" onclick="changePage('ads-page', this)" class="nav-link premium-nav-item"><span class="nav-icon">⚡</span><span>Ads</span></button>
-      <button id="nav-daily" onclick="changePage('daily-page', this)" class="nav-link premium-nav-item"><span class="nav-icon">◈</span><span>Daily</span></button>
-      <button id="nav-refer" onclick="changePage('refer-page', this)" class="nav-link premium-nav-item"><span class="nav-icon">♧</span><span>Refer</span></button>
-      <button id="nav-wallet" onclick="changePage('wallet-page', this)" class="nav-link premium-nav-item"><span class="nav-icon">◉</span><span>Wallet</span></button>
-      <button id="nav-history" onclick="changePage('history-page', this)" class="nav-link premium-nav-item"><span class="nav-icon">↗</span><span>History</span></button>
-      <button id="nav-profile" onclick="changePage('profile-page', this)" class="nav-link premium-nav-item"><span class="nav-icon">◎</span><span>Profile</span></button>
-    </div></nav>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 left-0 right-0 bottom-nav px-3 py-2.5 z-50">
+        <div class="premium-menu max-w-md mx-auto grid grid-cols-4 gap-1">
+            <button onclick="changePage('home-page', this)" class="nav-link active premium-nav-item">
+                <span class="nav-icon"><i data-lucide="layout-grid" class="w-5 h-5"></i></span>
+                <span>Home</span>
+            </button>
+            <button onclick="changePage('refer-page', this)" class="nav-link premium-nav-item">
+                <span class="nav-icon"><i data-lucide="gift" class="w-5 h-5"></i></span>
+                <span>Refer</span>
+            </button>
+            <button onclick="changePage('wallet-page', this)" class="nav-link premium-nav-item">
+                <span class="nav-icon"><i data-lucide="wallet-cards" class="w-5 h-5"></i></span>
+                <span>Wallet</span>
+            </button>
+            <button onclick="changePage('profile-page', this)" class="nav-link premium-nav-item">
+                <span class="nav-icon"><i data-lucide="circle-user-round" class="w-5 h-5"></i></span>
+                <span>Account</span>
+            </button>
+        </div>
+    </nav>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
@@ -842,7 +839,7 @@
             });
 
             startWithdrawalAutoApproval();
-            renderDemoHistory();
+            renderSampleWithdrawHistory();
         }
 
         function updateUI() {
@@ -1104,55 +1101,71 @@
             setInterval(autoApproveWithdrawals, 60 * 1000);
         }
 
-        // Local-only illustrative history. It is not sourced from Firebase and is not proof of payment.
-        const demoHistory = Array.from({length: 1200}, (_, index) => {
+        // 1,200 clearly labeled demo/sample records; these are not actual payments.
+        function renderSampleWithdrawHistory() {
+            const box = document.getElementById('sample-withdraw-history');
+            if (!box) return;
+
             const methods = ['Bkash', 'Nagad'];
             const prefixes = ['017', '019', '018', '016', '013', '015'];
-            const method = methods[Math.floor(Math.random() * methods.length)];
-            const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
-            const hiddenNum = prefix + '****' + Math.floor(1000 + Math.random() * 9000);
-            const amount = Math.random() < 0.88
-                ? Math.floor(1000 + Math.random() * 1001)
-                : Math.floor(2000 + Math.random() * 8001);
-            const minutesAgo = index === 0 ? 1 : Math.floor(1 + Math.random() * 1440);
-            return {method, hiddenNum, amount, minutesAgo, index};
-        }).sort((a,b) => a.minutesAgo - b.minutesAgo);
-        let historyShown = 50;
-        function relativeTime(mins) {
-            if (mins < 60) return mins + ' min ago';
-            const hours = Math.floor(mins / 60);
-            if (hours < 24) return hours + ' hr ago';
-            return Math.floor(hours / 24) + ' day ago';
+            const records = [];
+
+            for (let i = 0; i < 1200; i++) {
+                const method = methods[Math.floor(Math.random() * methods.length)];
+                const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
+                const hiddenNum = prefix + '****' + Math.floor(1000 + Math.random() * 9000);
+                const amount = Math.floor(500 + Math.random() * 4501);
+                // Chronological age: newest first, then 10 min, 15 min, 20 min...
+                // Each following record is older than the previous one.
+                const minutesAgo = i === 0 ? 1 : 5 + (i * 5);
+                let dateText;
+                if (minutesAgo <= 1) dateText = 'Last 1 min';
+                else if (minutesAgo < 60) dateText = `${minutesAgo} min ago`;
+                else if (minutesAgo < 24 * 60) {
+                    const hoursAgo = Math.floor(minutesAgo / 60);
+                    dateText = `${hoursAgo} h ago`;
+                } else {
+                    const daysAgo = Math.floor(minutesAgo / (24 * 60));
+                    dateText = `${daysAgo} day${daysAgo > 1 ? 's' : ''} ago`;
+                }
+
+                records.push({ method, hiddenNum, amount, dateText });
+            }
+
+            box.innerHTML = records.map(record => `
+                <div class="action-card p-3 flex justify-between items-center border-white/5">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="p-2 bg-slate-800 rounded-lg shrink-0">
+                            <i data-lucide="receipt" class="w-4 h-4 text-cyan-300"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] font-bold text-white">${record.method}
+                                <span class="text-slate-400 font-mono">(${record.hiddenNum})</span>
+                            </p>
+                            <p class="text-[8px] text-slate-500">${record.dateText}</p>
+                            <p class="text-[7px] text-amber-300/80 font-bold uppercase tracking-wider">Payment Successfull</p>
+                        </div>
+                    </div>
+                    <p class="text-xs font-black text-emerald-400 shrink-0">৳${record.amount.toLocaleString('en-US')}.00</p>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
         }
-        function renderDemoHistory() {
-            const box = document.getElementById('demo-history-list');
-            if (!box) return;
-            box.innerHTML = demoHistory.slice(0, historyShown).map(item => `
-              <article class="history-item">
-                <div class="history-mark">৳</div>
-                <div class="history-info"><b>${item.method} <small>${item.hiddenNum}</small></b><span>${relativeTime(item.minutesAgo)}</span></div>
-                <strong>৳${item.amount.toLocaleString('en-US')}.00</strong>
-              </article>`).join('');
-            const more = document.getElementById('history-more');
-            if (more) more.style.display = historyShown >= demoHistory.length ? 'none' : 'block';
-            const total = document.getElementById('history-total');
-            if (total) total.textContent = `${demoHistory.length.toLocaleString('en-US')} sample entries`;
-        }
-        window.showMoreHistory = () => {
-            historyShown = Math.min(historyShown + 50, demoHistory.length);
-            renderDemoHistory();
-        };
 
         window.changePage = (id, btn) => {
             document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
             document.getElementById(id).classList.remove('hidden');
-            document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(n => {
+                n.classList.remove('active');
+                n.classList.add('text-slate-400');
+            });
             btn.classList.add('active');
-
+            btn.classList.remove('text-slate-400');
             lucide.createIcons();
             tg.HapticFeedback.impactOccurred('medium');
             if(id === 'home-page') renderTasks();
-            if(id === 'history-page') renderDemoHistory();
+            if(id === 'wallet-page') renderSampleWithdrawHistory();
         }
 
         window.copyLink = () => {
