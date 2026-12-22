@@ -243,7 +243,6 @@ body {
 <!-- ================= HOME ================= -->
 <section id="home-page" class="page-content space-y-5">
 
- <!-- Hero Wallet + Level Progress -->
  <div class="hero-wallet">
   <div class="flex justify-between items-center">
    <span class="text-[10px] font-extrabold text-slate-300 uppercase tracking-widest">Total Balance</span>
@@ -262,7 +261,6 @@ body {
   </div>
  </div>
 
- <!-- Daily Check-in & 7-Day Streak -->
  <div class="glass-card p-4 space-y-3">
   <div class="flex justify-between items-center">
    <div>
@@ -276,7 +274,6 @@ body {
   <div id="streak-grid" class="grid grid-cols-7 gap-1.5"></div>
  </div>
 
- <!-- Quick Promo Cards -->
  <div class="grid grid-cols-2 gap-3">
   <button onclick="navTo('spin-page')" class="glass-card p-3.5 text-left">
    <div class="flex items-center justify-between mb-1.5">
@@ -297,7 +294,6 @@ body {
   </button>
  </div>
 
- <!-- Ads Booster -->
  <div class="glass-card p-4 text-center space-y-2.5 border-rose-500/25">
   <div class="flex items-center justify-center gap-2">
    <i data-lucide="zap" class="w-5 h-5 text-amber-400"></i>
@@ -311,7 +307,6 @@ body {
   <button id="mega-ad-btn" onclick="showSingleAdSlot()" class="w-full py-3 neon-btn text-xs">WATCH ADS (+৳৩০.০০)</button>
  </div>
 
- <!-- Achievement Badges Preview -->
  <div class="glass-card p-4 space-y-3">
   <div class="flex justify-between items-center">
    <h3 class="text-xs font-black uppercase tracking-wider">Achievement Badges</h3>
@@ -322,7 +317,7 @@ body {
 
 </section>
 
-<!-- ================= TASKS (CATEGORIES) ================= -->
+<!-- ================= TASKS ================= -->
 <section id="tasks-page" class="page-content hidden space-y-4">
  <div class="flex items-center justify-between">
   <h2 class="text-sm font-black uppercase tracking-wider">Task Hub</h2>
@@ -374,7 +369,6 @@ body {
 <!-- ================= REFER MENU ================= -->
 <section id="refer-page" class="page-content hidden space-y-4">
 
- <!-- Premium Refer & Earn Banner -->
  <div class="hero-wallet p-4 space-y-3 border-cyan-400/25">
   <div class="flex items-start justify-between gap-2">
    <div>
@@ -398,7 +392,6 @@ body {
    </div>
   </div>
 
-  <!-- 15 Refer Unlock Progress -->
   <div class="bg-slate-950/60 rounded-xl p-3 border border-white/10">
    <div class="flex justify-between text-[10px] font-bold mb-1.5">
     <span class="text-slate-300">Withdraw Unlock Goal</span>
@@ -410,7 +403,6 @@ body {
    <p id="ref-goal-status" class="text-[9px] text-amber-300 mt-1.5 font-semibold">ক্যাশ আউট চালু করতে ১৫টি রেফার পূর্ণ করুন।</p>
   </div>
 
-  <!-- Referral Link Box -->
   <div class="space-y-2">
    <p class="text-[9px] font-black text-slate-300 uppercase tracking-widest">Your Referral Link</p>
    <div class="flex items-center gap-2 bg-slate-950/80 border border-white/10 rounded-xl p-2">
@@ -430,7 +422,6 @@ body {
   </div>
  </div>
 
- <!-- Referral Milestones -->
  <div class="glass-card p-4 space-y-2.5">
   <h3 class="text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
    <i data-lucide="target" class="w-4 h-4 text-rose-400"></i> Referral Milestones
@@ -451,7 +442,6 @@ body {
   </div>
  </div>
 
- <!-- How It Works -->
  <div class="glass-card p-4 space-y-2.5">
   <h3 class="text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
    <i data-lucide="sparkles" class="w-4 h-4 text-cyan-300"></i> কীভাবে রেফার করবেন?
@@ -474,7 +464,7 @@ body {
 
 </section>
 
-<!-- ================= WALLET & EARNING HISTORY ================= -->
+<!-- ================= WALLET ================= -->
 <section id="wallet-page" class="page-content hidden space-y-5">
 
  <div class="glass-card p-5 space-y-3.5 border-rose-500/20">
@@ -489,7 +479,6 @@ body {
   <p class="text-[10px] text-center text-slate-400">Min ৳500 •</p>
  </div>
 
- <!-- Earning History -->
  <div class="glass-card p-4 space-y-2.5">
   <div class="flex justify-between items-center">
    <h3 class="text-xs font-black uppercase tracking-wider text-emerald-300">Earning History</h3>
@@ -500,7 +489,6 @@ body {
   </div>
  </div>
 
- <!-- Approved Withdraw History -->
  <div class="space-y-2.5">
   <div class="flex justify-between items-center px-1">
    <h3 class="text-xs font-black uppercase tracking-wider">Withdraw History</h3>
@@ -639,6 +627,7 @@ const uid = tg?.initDataUnsafe?.user?.id?.toString() || "dev_user";
 const $ = id => document.getElementById(id);
 
 const BOOST_MULTIPLIER = 15;
+const REFERRAL_BONUS = 100;
 
 let userData = null;
 let currentCategory = 'all';
@@ -710,6 +699,54 @@ async function creditReward(amount, source, note) {
   renderAll();
  }
  return boosted;
+}
+
+/* REFERRAL TRACKING */
+function extractReferrerId() {
+ const tgParam = tg?.initDataUnsafe?.start_param?.toString().trim();
+ const urlParam = new URLSearchParams(window.location.search).get("startapp")?.toString().trim();
+ const candidate = tgParam || urlParam || "";
+ if (!candidate || candidate === uid) return null;
+ return candidate;
+}
+
+async function processReferralIfNeeded(referrerId, userName) {
+ if (!referrerId) return;
+ const refLogId = `${referrerId}_${uid}`;
+ const refLogRef = doc(db, "referrals", refLogId);
+ const refUserRef = doc(db, "users", referrerId);
+
+ try {
+  const [logSnap, refUserSnap] = await Promise.all([getDoc(refLogRef), getDoc(refUserRef)]);
+  if (logSnap.exists() || !refUserSnap.exists()) return;
+
+  await setDoc(refLogRef, {
+   referrerId,
+   referredUid: uid,
+   referredName: userName || "Cash Member",
+   bonus: REFERRAL_BONUS,
+   createdAt: serverTimestamp()
+  });
+
+  await updateDoc(refUserRef, {
+   totalRefer: increment(1),
+   balance: increment(REFERRAL_BONUS),
+   earningsHistory: arrayUnion({
+    source: "Referral Bonus",
+    note: `Invited ${userName || uid}`,
+    amount: REFERRAL_BONUS,
+    at: new Date().toISOString()
+   }),
+   notifications: arrayUnion({
+    id: Date.now(),
+    title: "New Referral!",
+    body: `${userName || uid} আপনার লিংকে যুক্ত হয়েছে (+৳${REFERRAL_BONUS}.00)`,
+    read: false
+   })
+  });
+ } catch (e) {
+  console.warn("Referral credit failed (check Firestore rules):", e);
+ }
 }
 
 /* STREAK & DAILY CHECK-IN */
@@ -931,7 +968,7 @@ window.runLuckySpin = async () => {
  }, 4300);
 };
 
-/* LEADERBOARD (15x BOOSTED LIVE USERS) */
+/* LEADERBOARD */
 window.switchLeaderboard = (mode) => {
  leaderboardMode = mode;
  $('lb-earn-btn').classList.toggle('active', mode === 'earners');
@@ -961,7 +998,7 @@ function renderLeaderboard() {
   const sorted = [...rows]
    .map(u => ({
     name: u.name || `User ${u.uid || ''}`,
-    boostedVal: Number(u[field] || 0) * BOOST_MULTIPLIER
+    boostedVal: Number(u[field] || 0) * (leaderboardMode === 'earners' ? BOOST_MULTIPLIER : 1)
    }))
    .sort((a, b) => b.boostedVal - a.boostedVal)
    .slice(0, 10);
@@ -1118,7 +1155,7 @@ function renderAll() {
  $('u-id').innerText = "ID: " + uid;
 
  const refs = userData.totalRefer || 0;
- const refBonusText = "৳" + (refs * 100);
+ const refBonusText = "৳" + (refs * REFERRAL_BONUS);
  $('stat-ref').innerText = refs;
  $('stat-earn').innerText = refBonusText;
  if ($('ref-page-count')) $('ref-page-count').innerText = refs;
@@ -1195,13 +1232,19 @@ async function init() {
  renderWithdrawHistory();
  drawWheel();
 
+ const referrerId = extractReferrerId();
+ const userName = tg?.initDataUnsafe?.user?.first_name || "Cash Member";
  const userRef = doc(db, "users", uid);
+
  try {
   const snap = await getDoc(userRef);
-  if (!snap.exists()) {
+  const isNewUser = !snap.exists();
+
+  if (isNewUser) {
    await setDoc(userRef, {
     uid,
-    name: tg?.initDataUnsafe?.user?.first_name || "Cash Member",
+    name: userName,
+    referredBy: referrerId,
     balance: 100,
     totalRefer: 0,
     singleAdCount: 0,
@@ -1214,12 +1257,16 @@ async function init() {
     lastDate: new Date().toDateString(),
     joinedAt: serverTimestamp()
    });
+
+   await processReferralIfNeeded(referrerId, userName);
   }
+
   onSnapshot(userRef, s => {
    if (s.exists()) { userData = s.data(); renderAll(); }
   });
  } catch (e) {
-  userData = { uid, name: "Cash Member", balance: 100, totalRefer: 0, totalTasksCompleted: 0, streakCount: 0 };
+  console.warn("Firestore init error:", e);
+  userData = { uid, name: userName, balance: 100, totalRefer: 0, totalTasksCompleted: 0, streakCount: 0 };
   renderAll();
  }
 }
