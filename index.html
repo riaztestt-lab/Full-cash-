@@ -247,7 +247,7 @@ body {
  <!-- Hero Vault Wallet -->
  <div class="hero-vault">
   <div class="flex justify-between items-center">
-   <span class="text-[10px] font-extrabold text-amber-200/80 uppercase tracking-widest">রয়েল ব্যালেন্স</span>
+   <span class="text-[10px] font-extrabold text-amber-200/80 uppercase tracking-widest">Balance</span>
    <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[9px] font-black border border-emerald-400/35">● VIP ACTIVE</span>
   </div>
   <h2 class="text-4xl font-black my-2 tracking-tight text-amber-300">৳<span id="home-bal">0.00</span></h2>
@@ -809,7 +809,7 @@ function renderBadges() {
  if (window.lucide) lucide.createIcons();
 }
 
-/* TASKS */
+/* TASKS (5 Daily Missions included) */
 const TASK_ITEMS = [
  { id:'group', cat:'social', title:'অফিশিয়াল চ্যানেল', sub:'Join & stay active', reward:70, url:'https://t.me/fullcashmoney3', isJoin:true },
  { id:'pay',   cat:'social', title:'পেমেন্ট প্রুফ চ্যানেল', sub:'Verify live proofs', reward:70, url:'https://t.me/fullcashmoney1', isJoin:true },
@@ -817,6 +817,8 @@ const TASK_ITEMS = [
  { id:1, cat:'mission', title:'ডেইলি মিশন ০১', sub:'30s visit task', reward:50, url:'https://auctionr.org/4/e0641b658578f8d31e954fe8c39a8b28' },
  { id:2, cat:'mission', title:'ডেইলি মিশন ০২', sub:'30s visit task', reward:50, url:'https://uplcm.com/4/11172050' },
  { id:3, cat:'mission', title:'ডেইলি মিশন ০৩', sub:'30s visit task', reward:50, url:'https://auctionr.org/4/e0641b658578f8d31e954fe8c39a8b28' },
+ { id:4, cat:'mission', title:'ডেইলি মিশন ০৪', sub:'30s visit task', reward:50, url:'https://uplcm.com/4/11172050' },
+ { id:5, cat:'mission', title:'ডেইলি মিশন ০৫', sub:'30s visit task', reward:50, url:'https://uplcm.com/4/11172050' },
  { id:'ref-card', cat:'referral', title:'বন্ধুদের ইনভাইট করুন (৳১০০/রেফার)', sub:'Share link', reward:100, action:'refer' }
 ];
 
@@ -1007,11 +1009,9 @@ window.submitWithdraw = async () => {
  if (!/^(01)[3-9]\d{8}$/.test(number)) return alertUser("সঠিক ১১ সংখ্যার নম্বর দিন।");
  if (amount > Number(userData.balance || 0)) return alertUser("পর্যাপ্ত ব্যালেন্স নেই।");
 
- // Condition 1: 10 referrals required
  if (refs < REQUIRED_REFERS) {
   return alertUser(`ক্যাশ আউট চালু করতে অন্তত ১০টি রেফার প্রয়োজন (${refs}/10)`);
  }
- // Condition 2: Hidden check — revealed & enforced only AFTER 10 referrals (20 ads/day x 7 days)
  if (adDays < REQUIRED_AD_BOOSTER_DAYS) {
   return alertUser(`উইথড্র ভেরিফিকেশনের জন্য প্রতিদিন ২০টি করে অ্যাড দেখে মিনিমাম ৭ দিন Ads Booster পূর্ণ করতে হবে (${adDays}/7 দিন সম্পন্ন)।`);
  }
@@ -1058,14 +1058,12 @@ function renderAll() {
  $('ref-page-count').innerText = refs;
  $('ref-page-bonus').innerText = "৳" + (refs * REFERRAL_BONUS);
 
- // 10 Referral Progress
  $('ref-goal-text').innerText = `${refs} / ${REQUIRED_REFERS} Refs`;
  $('ref-goal-bar').style.width = `${Math.min(100, Math.round((refs / REQUIRED_REFERS) * 100))}%`;
  $('ref-goal-status').innerText = refs >= REQUIRED_REFERS
   ? 'অভিনন্দন! আপনার ১০টি রেফার পূর্ণ হয়েছে।'
   : `ক্যাশ আউট চালু করতে আর মাত্র ${REQUIRED_REFERS - refs}টি রেফার প্রয়োজন।`;
 
- // HIDDEN 7-DAY ADS BOOSTER LOGIC: Show ONLY when refs >= 10
  const showHiddenAdLogic = refs >= REQUIRED_REFERS;
  $('ref-hidden-ad-box')?.classList.toggle('hidden', !showHiddenAdLogic);
  $('wallet-hidden-ad-box')?.classList.toggle('hidden', !showHiddenAdLogic);
