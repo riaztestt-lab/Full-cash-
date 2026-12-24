@@ -3,351 +3,366 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#070910">
-<title>Full Cash Money</title>
-
+<meta name="theme-color" content="#03120e">
+<title>মানি মেকার</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
 <script src="https://libtl.com/sdk.js" data-zone="11501929" data-sdk="show_11501929"></script>
-
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Outfit:wght@400;600;800;900&family=Space+Grotesk:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Outfit:wght@400;600;800;900&display=swap');
 
 :root {
- --primary:#ff2d75;
- --secondary:#9b5cff;
- --cyan:#00e5ff;
- --emerald:#00e676;
- --card-bg:rgba(16,21,36,.84);
+ --gold: #f5c542;
+ --gold-soft: #fde68a;
+ --emerald: #10b981;
+ --bg-deep: #03120e;
+ --card-bg: rgba(7, 32, 26, 0.86);
 }
 
-* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
 body {
- font-family:'Outfit','Hind Siliguri',sans-serif;
- color:#fff;
+ font-family: 'Hind Siliguri', 'Outfit', sans-serif;
+ color: #f8fafc;
  background:
-  radial-gradient(circle at 8% 4%,rgba(255,45,117,.24),transparent 34%),
-  radial-gradient(circle at 92% 16%,rgba(0,229,255,.18),transparent 32%),
-  radial-gradient(circle at 50% 100%,rgba(155,92,255,.20),transparent 42%),
-  #06080f;
- user-select:none;
- overflow-x:hidden;
+  radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.25), transparent 38%),
+  radial-gradient(circle at 92% 14%, rgba(245, 197, 66, 0.18), transparent 36%),
+  radial-gradient(circle at 50% 100%, rgba(6, 95, 70, 0.35), transparent 45%),
+  var(--bg-deep);
+ user-select: none;
+ overflow-x: hidden;
 }
 
-.glass-card {
- position:relative;
- overflow:hidden;
- background:linear-gradient(155deg,rgba(255,255,255,.07),rgba(255,255,255,.015)),var(--card-bg);
- border:1px solid rgba(255,255,255,.10);
- border-radius:20px;
- backdrop-filter:blur(14px);
- transition:transform .18s ease,border-color .2s ease;
+.royal-card {
+ position: relative;
+ overflow: hidden;
+ background: linear-gradient(155deg, rgba(245, 197, 66, 0.08), rgba(16, 185, 129, 0.04)), var(--card-bg);
+ border: 1px solid rgba(245, 197, 66, 0.20);
+ border-radius: 22px;
+ backdrop-filter: blur(16px);
+ box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+ transition: transform .18s ease, border-color .2s ease;
 }
+.royal-card:active { transform: scale(.985); }
 
-.glass-card:active { transform:scale(.988); }
-
-.hero-wallet {
- border-radius:26px;
- padding:22px 20px;
- border:1px solid rgba(255,255,255,.16);
+.hero-vault {
+ border-radius: 28px;
+ padding: 22px 20px;
+ border: 1px solid rgba(245, 197, 66, 0.42);
  background:
-  radial-gradient(circle at 90% -10%,rgba(0,229,255,.32),transparent 45%),
-  radial-gradient(circle at 0% 110%,rgba(255,45,117,.28),transparent 50%),
-  linear-gradient(135deg,#181e34,#0b1020);
- box-shadow:0 22px 50px rgba(0,0,0,.55);
+  radial-gradient(circle at 88% -15%, rgba(245, 197, 66, 0.30), transparent 46%),
+  radial-gradient(circle at 0% 115%, rgba(16, 185, 129, 0.38), transparent 52%),
+  linear-gradient(140deg, #0b3328, #041712 65%, #020c09);
+ box-shadow: 0 24px 52px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(253, 230, 138, 0.25);
 }
 
-.neon-btn {
- background:linear-gradient(110deg,#ff176f,#ff7a18,#9b5cff,#00e5ff);
- background-size:240% 240%;
- animation:gradMove 4.2s ease infinite;
- border-radius:13px;
- font-weight:900;
- color:#fff;
- box-shadow:0 8px 24px rgba(255,45,117,.28);
- transition:transform .15s ease,opacity .2s ease;
+.gold-btn {
+ background: linear-gradient(110deg, #d97706, #f5c542, #fde68a, #f59e0b);
+ background-size: 240% 240%;
+ animation: shimmer 4s ease infinite;
+ border-radius: 14px;
+ font-weight: 900;
+ color: #052e23;
+ box-shadow: 0 8px 22px rgba(245, 197, 66, 0.32);
+ transition: transform .15s ease, opacity .2s ease;
+}
+.gold-btn:active { transform: scale(.96); }
+.gold-btn:disabled { opacity: .45; cursor: not-allowed; animation: none; }
+
+@keyframes shimmer {
+ 0%, 100% { background-position: 0% 50%; }
+ 50% { background-position: 100% 50%; }
 }
 
-.neon-btn:active { transform:scale(.97); }
-.neon-btn:disabled { opacity:.48; cursor:not-allowed; animation:none; }
-
-@keyframes gradMove {
- 0%,100%{background-position:0% 50%}
- 50%{background-position:100% 50%}
+.crown-logo {
+ position: relative;
+ border-radius: 16px;
+ background: linear-gradient(135deg, #f5c542, #10b981);
+ box-shadow: 0 0 22px rgba(245, 197, 66, 0.35);
+}
+.crown-logo:after {
+ content: "";
+ position: absolute;
+ inset: 2px;
+ border-radius: 14px;
+ background: #052019;
 }
 
-.brand-logo {
- position:relative;
- border-radius:15px;
- background:linear-gradient(135deg,#ff176f,#9b5cff 55%,#00e5ff);
- box-shadow:0 0 24px rgba(155,92,255,.35);
+.ticker-wrap {
+ overflow: hidden;
+ white-space: nowrap;
+ border-radius: 999px;
+ background: rgba(16, 185, 129, 0.12);
+ border: 1px solid rgba(245, 197, 66, 0.25);
 }
-.brand-logo:after {
- content:"";
- position:absolute;
- inset:2px;
- border-radius:13px;
- background:#121528;
+.ticker-move {
+ display: inline-block;
+ padding-left: 100%;
+ animation: ticker 22s linear infinite;
+}
+@keyframes ticker {
+ 0% { transform: translateX(0); }
+ 100% { transform: translateX(-100%); }
 }
 
-.level-bronze { color:#f59e0b; background:rgba(245,158,11,.14); border-color:rgba(245,158,11,.35); }
-.level-silver { color:#cbd5e1; background:rgba(203,213,225,.14); border-color:rgba(203,213,225,.35); }
-.level-gold   { color:#fde047; background:rgba(250,204,21,.16); border-color:rgba(250,204,21,.45); }
-.level-diamond{ color:#67e8f9; background:rgba(34,211,238,.18); border-color:rgba(34,211,238,.5); }
+.level-bronze { color:#fbbf24; background:rgba(245,158,11,.14); border-color:rgba(245,158,11,.35); }
+.level-silver { color:#e2e8f0; background:rgba(203,213,225,.14); border-color:rgba(203,213,225,.35); }
+.level-gold   { color:#fde047; background:rgba(250,204,21,.18); border-color:rgba(250,204,21,.5); }
+.level-diamond{ color:#6ee7b7; background:rgba(16,185,129,.22); border-color:rgba(16,185,129,.55); }
 
 .nav-shell {
- background:rgba(8,11,20,.94);
- backdrop-filter:blur(22px);
- border-top:1px solid rgba(255,255,255,.09);
+ background: rgba(3, 18, 14, 0.95);
+ backdrop-filter: blur(22px);
+ border-top: 1px solid rgba(245, 197, 66, 0.20);
 }
-
 .nav-btn {
- min-height:54px;
- border-radius:15px;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- gap:2px;
- font-size:9px;
- font-weight:900;
- color:#7e889f;
- transition:.2s;
+ min-height: 54px;
+ border-radius: 15px;
+ display: flex; flex-direction: column;
+ align-items: center; justify-content: center;
+ gap: 2px; font-size: 9px; font-weight: 800;
+ color: #6ee7b7; opacity: .65;
+ transition: .2s;
 }
-
 .nav-btn.active {
- color:#fff;
- background:linear-gradient(135deg,rgba(255,45,117,.22),rgba(155,92,255,.16),rgba(0,229,255,.12));
+ opacity: 1; color: #fde68a;
+ background: linear-gradient(135deg, rgba(245,197,66,.18), rgba(16,185,129,.16));
 }
-
 .nav-btn.active .nav-pill {
- background:linear-gradient(135deg,#ff176f,#9b5cff,#00e5ff);
- box-shadow:0 6px 18px rgba(155,92,255,.35);
+ background: linear-gradient(135deg, #f5c542, #10b981);
+ color: #052e23;
+ box-shadow: 0 5px 16px rgba(245, 197, 66, 0.35);
 }
-
 .nav-pill {
- width:32px;height:26px;
- border-radius:9px;
- display:flex;align-items:center;justify-content:center;
+ width: 32px; height: 26px; border-radius: 9px;
+ display: flex; align-items: center; justify-content: center;
 }
 
-.page-content:not(.hidden) { animation:fadeUp .26s ease; }
+.page-content:not(.hidden) { animation: fadeUp .28s ease; }
 @keyframes fadeUp {
- from{opacity:0;transform:translateY(8px)}
- to{opacity:1;transform:translateY(0)}
+ from { opacity: 0; transform: translateY(8px); }
+ to { opacity: 1; transform: translateY(0); }
 }
 
 .cat-tab {
- padding:7px 12px;
- border-radius:999px;
- font-size:10px;
- font-weight:800;
- border:1px solid rgba(255,255,255,.1);
- background:rgba(255,255,255,.04);
- color:#94a3b8;
- white-space:nowrap;
+ padding: 7px 13px; border-radius: 999px;
+ font-size: 10px; font-weight: 800;
+ border: 1px solid rgba(245, 197, 66, 0.22);
+ background: rgba(7, 32, 26, 0.7);
+ color: #a7f3d0; white-space: nowrap;
 }
 .cat-tab.active {
- color:#fff;
- border-color:rgba(0,229,255,.55);
- background:linear-gradient(135deg,rgba(255,45,117,.28),rgba(0,229,255,.18));
+ color: #052e23;
+ border-color: #f5c542;
+ background: linear-gradient(135deg, #f5c542, #fde68a);
 }
 
 .streak-day {
- border-radius:12px;
- padding:8px 4px;
- text-align:center;
- border:1px solid rgba(255,255,255,.08);
- background:rgba(255,255,255,.03);
+ border-radius: 12px; padding: 8px 4px; text-align: center;
+ border: 1px solid rgba(255,255,255,.08);
+ background: rgba(255,255,255,.03);
 }
-.streak-day.done {
- border-color:rgba(0,230,118,.5);
- background:rgba(0,230,118,.14);
-}
-.streak-day.today {
- border-color:#ff2d75;
- box-shadow:0 0 14px rgba(255,45,117,.35);
-}
+.streak-day.done { border-color: rgba(16,185,129,.65); background: rgba(16,185,129,.18); }
+.streak-day.today { border-color: #f5c542; box-shadow: 0 0 14px rgba(245,197,66,.35); }
 
-.wheel-wrap {
- position:relative;
- width:240px;height:240px;
- margin:0 auto;
-}
+.wheel-wrap { position: relative; width: 240px; height: 240px; margin: 0 auto; }
 .wheel-pointer {
- position:absolute;
- top:-10px;left:50%;
- transform:translateX(-50%);
- width:0;height:0;
- border-left:12px solid transparent;
- border-right:12px solid transparent;
- border-top:24px solid #fde047;
- filter:drop-shadow(0 4px 10px rgba(0,0,0,.6));
- z-index:10;
+ position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+ width: 0; height: 0;
+ border-left: 12px solid transparent; border-right: 12px solid transparent;
+ border-top: 24px solid #fde68a;
+ filter: drop-shadow(0 4px 10px rgba(0,0,0,.6)); z-index: 10;
 }
 #spin-wheel {
- width:100%;height:100%;
- border-radius:50%;
- transition:transform 4.2s cubic-bezier(.14,.86,.18,1);
- box-shadow:0 0 0 5px rgba(255,255,255,.14),0 18px 45px rgba(0,0,0,.65);
+ width: 100%; height: 100%; border-radius: 50%;
+ transition: transform 4.2s cubic-bezier(.14,.86,.18,1);
+ box-shadow: 0 0 0 5px rgba(245,197,66,.35), 0 18px 45px rgba(0,0,0,.65);
 }
+
+.scratch-box {
+ position: relative;
+ border-radius: 18px;
+ overflow: hidden;
+ height: 110px;
+ background: linear-gradient(135deg, #064e3b, #022c22);
+ border: 2px dashed rgba(245, 197, 66, 0.5);
+}
+#scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
 
 .drawer-backdrop {
- position:fixed;inset:0;z-index:80;
- background:rgba(0,0,0,.7);
- backdrop-filter:blur(6px);
+ position: fixed; inset: 0; z-index: 80;
+ background: rgba(0,0,0,.72); backdrop-filter: blur(6px);
 }
 
-#gateway,#amt,#num {
- background:#101728!important;
- border:1px solid rgba(155,92,255,.28)!important;
- color:#fff!important;
+#gateway, #amt, #num {
+ background: #06211a !important;
+ border: 1px solid rgba(245, 197, 66, 0.32) !important;
+ color: #fff !important;
 }
 </style>
 </head>
-
 <body class="pb-28">
 
 <!-- HEADER -->
-<header class="p-4 flex justify-between items-center max-w-md mx-auto sticky top-0 z-40 bg-[#06080f]/80 backdrop-blur-xl border-b border-white/5">
+<header class="p-4 flex justify-between items-center max-w-md mx-auto sticky top-0 z-40 bg-[#03120e]/85 backdrop-blur-xl border-b border-amber-400/15">
  <div class="flex items-center gap-3">
-  <div class="brand-logo w-11 h-11 flex items-center justify-center">
-   <i data-lucide="wallet-cards" class="w-5 h-5 relative z-10"></i>
+  <div class="crown-logo w-11 h-11 flex items-center justify-center">
+   <i data-lucide="crown" class="w-5 h-5 text-amber-300 relative z-10"></i>
   </div>
   <div>
-   <h1 class="text-[14px] font-black tracking-wider leading-none" style="font-family:'Space Grotesk'">
-    FULL CASH <span class="text-rose-400">MONEY</span>
+   <h1 class="text-[16px] font-black tracking-wide leading-none text-amber-300">
+    মানি <span class="text-emerald-300">মেকার</span>
    </h1>
    <div class="flex items-center gap-1.5 mt-1">
     <span id="header-level" class="text-[9px] font-black px-2 py-0.5 rounded-full border level-bronze">BRONZE</span>
-    <span id="header-streak" class="text-[9px] font-bold text-amber-300">🔥 0d</span>
+    <span id="header-streak" class="text-[9px] font-bold text-amber-200">🔥 0d</span>
    </div>
   </div>
  </div>
 
  <div class="flex items-center gap-2">
-  <button onclick="toggleNotifications(true)" class="glass-card p-2.5 relative">
-   <i data-lucide="bell" class="w-4 h-4 text-cyan-300"></i>
+  <button onclick="toggleNotifications(true)" class="royal-card p-2.5 relative">
+   <i data-lucide="bell" class="w-4 h-4 text-amber-300"></i>
    <span id="notif-dot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500"></span>
   </button>
-  <div class="glass-card px-3 py-2">
-   <span class="text-xs font-black text-emerald-400">৳<span id="top-bal">0.00</span></span>
+  <div class="royal-card px-3 py-2">
+   <span class="text-xs font-black text-amber-300">৳<span id="top-bal">0.00</span></span>
   </div>
  </div>
 </header>
 
-<main class="px-4 max-w-md mx-auto space-y-5 mt-3">
+<main class="px-4 max-w-md mx-auto space-y-4 mt-3">
 
 <!-- ================= HOME ================= -->
-<section id="home-page" class="page-content space-y-5">
+<section id="home-page" class="page-content space-y-4">
 
- <div class="hero-wallet">
-  <div class="flex justify-between items-center">
-   <span class="text-[10px] font-extrabold text-slate-300 uppercase tracking-widest">Total Balance</span>
-   <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-[9px] font-black border border-emerald-400/30">LIVE WALLET</span>
+ <!-- Live Payment Ticker -->
+ <div class="ticker-wrap py-1.5 px-3 text-[10px] font-bold text-amber-200">
+  <div class="ticker-move">
+   👑 মানি মেকার লাইভ পেমেন্ট: 017****4821 (বিকাশ ৳1,500) • 019****9032 (নগদ ৳800) • 018****1154 (বিকাশ ৳2,200) • 016****7741 (নগদ ৳1,000) • প্রতি রেফারে ৳১০০ বোনাস!
   </div>
-  <h2 class="text-4xl font-black my-2 tracking-tight">৳<span id="home-bal">0.00</span></h2>
+ </div>
+
+ <!-- Hero Vault Wallet -->
+ <div class="hero-vault">
+  <div class="flex justify-between items-center">
+   <span class="text-[10px] font-extrabold text-amber-200/80 uppercase tracking-widest">রয়েল ব্যালেন্স</span>
+   <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[9px] font-black border border-emerald-400/35">● VIP ACTIVE</span>
+  </div>
+  <h2 class="text-4xl font-black my-2 tracking-tight text-amber-300">৳<span id="home-bal">0.00</span></h2>
 
   <div class="mt-3">
-   <div class="flex justify-between text-[10px] text-slate-300 font-bold mb-1">
-    <span id="level-caption">Level: Bronze (Boost +0%)</span>
+   <div class="flex justify-between text-[10px] text-emerald-100 font-bold mb-1">
+    <span id="level-caption">লেভেল: Bronze (+0% বুস্ট)</span>
     <span id="level-progress-text">0 / 10 Tasks</span>
    </div>
-   <div class="w-full h-2 rounded-full bg-slate-900/90 overflow-hidden border border-white/10">
-    <div id="level-bar" class="h-full rounded-full bg-gradient-to-r from-rose-500 via-purple-500 to-cyan-400 transition-all duration-500" style="width:0%"></div>
+   <div class="w-full h-2.5 rounded-full bg-black/50 overflow-hidden border border-amber-400/25">
+    <div id="level-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-amber-300 to-yellow-500 transition-all duration-500" style="width:0%"></div>
    </div>
   </div>
  </div>
 
- <div class="glass-card p-4 space-y-3">
+ <!-- Ads Booster (Directly under Balance) -->
+ <div class="royal-card p-4 text-center space-y-2.5 border-amber-400/35">
+  <div class="flex items-center justify-center gap-2">
+   <i data-lucide="zap" class="w-5 h-5 text-amber-300"></i>
+   <span class="text-xs font-black uppercase tracking-wider text-amber-200">অ্যাডস বুস্টার</span>
+  </div>
+  <p class="text-[10px] text-emerald-100">প্রতি অ্যাডে <span class="text-amber-300 font-bold">৳৩০.০০</span> • দৈনিক ২০টি অ্যাড = ১ দিন</p>
+  <div class="bg-black/40 rounded-xl px-3 py-2 flex justify-between text-xs border border-emerald-500/20">
+   <span class="text-emerald-200/80">আজকে দেখা হয়েছে</span>
+   <span id="single-ad-count" class="font-black text-amber-300">0 / 20</span>
+  </div>
+  <button id="mega-ad-btn" onclick="showSingleAdSlot()" class="w-full py-3 gold-btn text-xs">অ্যাড দেখুন (+৳৩০.০০)</button>
+ </div>
+
+ <!-- Quick Action Grid -->
+ <div class="grid grid-cols-3 gap-2.5">
+  <button onclick="navTo('spin-page')" class="royal-card p-3 text-center">
+   <i data-lucide="disc-3" class="w-5 h-5 mx-auto text-amber-300 mb-1"></i>
+   <p class="text-[11px] font-black">লাকি স্পিন</p>
+   <p class="text-[9px] text-emerald-300">৳২০–৳২০০</p>
+  </button>
+  <button onclick="navTo('bonus-page')" class="royal-card p-3 text-center">
+   <i data-lucide="sparkles" class="w-5 h-5 mx-auto text-emerald-300 mb-1"></i>
+   <p class="text-[11px] font-black">স্ক্র্যাচ কার্ড</p>
+   <p class="text-[9px] text-amber-200">ফ্রি গিফট</p>
+  </button>
+  <button onclick="navTo('refer-page')" class="royal-card p-3 text-center">
+   <i data-lucide="user-plus" class="w-5 h-5 mx-auto text-amber-300 mb-1"></i>
+   <p class="text-[11px] font-black">রেফার করুন</p>
+   <p class="text-[9px] text-emerald-300">৳১০০/রেফার</p>
+  </button>
+ </div>
+
+ <!-- Daily Check-in -->
+ <div class="royal-card p-4 space-y-3">
   <div class="flex justify-between items-center">
    <div>
-    <h3 class="text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
-     <i data-lucide="flame" class="w-4 h-4 text-amber-400"></i> Daily Check-in & 7-Day Streak
+    <h3 class="text-xs font-black flex items-center gap-1.5 text-amber-200">
+     <i data-lucide="flame" class="w-4 h-4 text-amber-400"></i> ডেইলি চেক-ইন ও ৭ দিনের স্ট্রিক
     </h3>
-    <p class="text-[10px] text-slate-400">৭ম দিনে অতিরিক্ত ৳১৫০ মেগা স্ট্রিক বোনাস!</p>
+    <p class="text-[10px] text-emerald-200/75">৭ম দিনে অতিরিক্ত ৳১৫০ মেগা বোনাস!</p>
    </div>
-   <button id="checkin-btn" onclick="claimDailyCheckin()" class="neon-btn px-3.5 py-2 text-[10px]">Claim</button>
+   <button id="checkin-btn" onclick="claimDailyCheckin()" class="gold-btn px-3.5 py-2 text-[10px]">ক্লেইম</button>
   </div>
   <div id="streak-grid" class="grid grid-cols-7 gap-1.5"></div>
  </div>
 
- <div class="grid grid-cols-2 gap-3">
-  <button onclick="navTo('spin-page')" class="glass-card p-3.5 text-left">
-   <div class="flex items-center justify-between mb-1.5">
-    <i data-lucide="disc-3" class="w-5 h-5 text-fuchsia-400"></i>
-    <span class="text-[9px] font-black text-amber-300">DAILY 1x</span>
-   </div>
-   <p class="text-xs font-black">Lucky Spin</p>
-   <p class="text-[10px] text-slate-400">৳২০ – ৳২০০ জিতুন</p>
-  </button>
-
-  <button onclick="navTo('refer-page')" class="glass-card p-3.5 text-left">
-   <div class="flex items-center justify-between mb-1.5">
-    <i data-lucide="user-plus" class="w-5 h-5 text-cyan-300"></i>
-    <span class="text-[9px] font-black text-emerald-400">৳100 / REF</span>
-   </div>
-   <p class="text-xs font-black">Refer & Earn</p>
-   <p class="text-[10px] text-slate-400">বন্ধুদের ইনভাইট করুন</p>
-  </button>
- </div>
-
- <div class="glass-card p-4 text-center space-y-2.5 border-rose-500/25">
-  <div class="flex items-center justify-center gap-2">
-   <i data-lucide="zap" class="w-5 h-5 text-amber-400"></i>
-   <span class="text-xs font-black uppercase tracking-wider">Ads Booster</span>
-  </div>
-  <p class="text-[10px] text-slate-300">প্রতি অ্যাডে <span class="text-amber-300 font-bold">৳৩০.০০</span> • আজকের সীমা ২০টি</p>
-  <div class="bg-slate-950/70 rounded-xl px-3 py-2 flex justify-between text-xs">
-   <span class="text-slate-400">Completed Today</span>
-   <span id="single-ad-count" class="font-black text-amber-300">0 / 20</span>
-  </div>
-  <button id="mega-ad-btn" onclick="showSingleAdSlot()" class="w-full py-3 neon-btn text-xs">WATCH ADS (+৳৩০.০০)</button>
- </div>
-
- <div class="glass-card p-4 space-y-3">
+ <!-- Badges -->
+ <div class="royal-card p-4 space-y-3">
   <div class="flex justify-between items-center">
-   <h3 class="text-xs font-black uppercase tracking-wider">Achievement Badges</h3>
-   <span id="badge-count-label" class="text-[10px] font-bold text-cyan-300">0 / 5 Unlocked</span>
+   <h3 class="text-xs font-black text-amber-200">অ্যাচিভমেন্ট ব্যাজ</h3>
+   <span id="badge-count-label" class="text-[10px] font-bold text-emerald-300">0 / 5 Unlocked</span>
   </div>
   <div id="badge-grid" class="grid grid-cols-5 gap-2"></div>
  </div>
-
 </section>
 
 <!-- ================= TASKS ================= -->
 <section id="tasks-page" class="page-content hidden space-y-4">
  <div class="flex items-center justify-between">
-  <h2 class="text-sm font-black uppercase tracking-wider">Task Hub</h2>
-  <span id="tasks-done-total" class="text-[10px] font-bold text-emerald-400">0 Tasks Done</span>
+  <h2 class="text-sm font-black text-amber-300">টাস্ক হাব</h2>
+  <span id="tasks-done-total" class="text-[10px] font-bold text-emerald-300">0 Tasks Done</span>
  </div>
-
  <div class="flex gap-2 overflow-x-auto pb-1">
-  <button class="cat-tab active" data-cat="all" onclick="filterTasks('all',this)">All</button>
-  <button class="cat-tab" data-cat="ads" onclick="filterTasks('ads',this)">Ads</button>
-  <button class="cat-tab" data-cat="mission" onclick="filterTasks('mission',this)">Daily Mission</button>
-  <button class="cat-tab" data-cat="social" onclick="filterTasks('social',this)">Social Task</button>
-  <button class="cat-tab" data-cat="referral" onclick="filterTasks('referral',this)">Referral</button>
+  <button class="cat-tab active" data-cat="all" onclick="filterTasks('all')">All</button>
+  <button class="cat-tab" data-cat="ads" onclick="filterTasks('ads')">Ads</button>
+  <button class="cat-tab" data-cat="mission" onclick="filterTasks('mission')">Daily Mission</button>
+  <button class="cat-tab" data-cat="social" onclick="filterTasks('social')">Social</button>
+  <button class="cat-tab" data-cat="referral" onclick="filterTasks('referral')">Referral</button>
  </div>
-
  <div id="categorized-tasks" class="space-y-2.5"></div>
+</section>
+
+<!-- ================= BONUS (SCRATCH CARD) ================= -->
+<section id="bonus-page" class="page-content hidden space-y-4">
+ <div class="royal-card p-5 space-y-4 text-center">
+  <span class="text-[10px] font-black uppercase tracking-widest text-amber-300">নতুন ফিচার</span>
+  <h2 class="text-xl font-black text-emerald-200">VIP স্ক্র্যাচ কার্ড</h2>
+  <p class="text-xs text-emerald-100/80">প্রতিদিন ১ বার কার্ড ঘষে ৳১৫ থেকে ৳১২০ পর্যন্ত বোনাস জিতুন!</p>
+
+  <div class="scratch-box flex items-center justify-center">
+   <div id="scratch-prize-text" class="text-2xl font-black text-amber-300">৳--</div>
+   <canvas id="scratch-canvas"></canvas>
+  </div>
+  <p id="scratch-status" class="text-[11px] font-bold text-amber-200">উপরের গোল্ডেন লেয়ারটি আঙুল দিয়ে ঘষুন</p>
+  <button onclick="resetScratchCard()" class="w-full py-3 gold-btn text-xs">নতুন কার্ড চেক করুন</button>
+ </div>
 </section>
 
 <!-- ================= LUCKY SPIN ================= -->
 <section id="spin-page" class="page-content hidden space-y-5 text-center">
- <div class="glass-card p-5 space-y-4">
-  <span class="text-[10px] font-black uppercase tracking-widest text-fuchsia-300">Daily Wheel</span>
-  <h2 class="text-xl font-black">Lucky Spin & Win</h2>
-
+ <div class="royal-card p-5 space-y-4">
+  <span class="text-[10px] font-black uppercase tracking-widest text-amber-300">ডেইলি হুইল</span>
+  <h2 class="text-xl font-black">লাকি স্পিন ও উইন</h2>
   <div class="wheel-wrap">
    <div class="wheel-pointer"></div>
    <canvas id="spin-wheel" width="240" height="240"></canvas>
   </div>
-
-  <p id="spin-status" class="text-xs text-slate-300">প্রতি ২৪ ঘণ্টায় ১ বার ফ্রি স্পিন করুন।</p>
-  <button id="spin-btn" onclick="runLuckySpin()" class="w-full py-3.5 neon-btn text-xs">SPIN NOW</button>
+  <p id="spin-status" class="text-xs text-emerald-100">প্রতি ২৪ ঘণ্টায় ১ বার ফ্রি স্পিন করুন।</p>
+  <button id="spin-btn" onclick="runLuckySpin()" class="w-full py-3.5 gold-btn text-xs">SPIN NOW</button>
  </div>
 </section>
 
@@ -355,12 +370,12 @@ body {
 <section id="leaderboard-page" class="page-content hidden space-y-4">
  <div class="flex items-center justify-between">
   <div>
-   <h2 class="text-sm font-black uppercase tracking-wider">Top 10 Leaderboard</h2>
-   <p class="text-[9px] text-amber-300 font-bold">Live Users</p>
+   <h2 class="text-sm font-black text-amber-300">টপ ১০ লিডারবোর্ড</h2>
+   <p class="text-[9px] text-emerald-300 font-bold">Live Users</p>
   </div>
   <div class="flex gap-1.5">
    <button id="lb-earn-btn" onclick="switchLeaderboard('earners')" class="cat-tab active">Top Earners</button>
-   <button id="lb-ref-btn" onclick="switchLeaderboard('referrals')" class="cat-tab">Top Referrals</button>
+   <button id="lb-ref-btn" onclick="switchLeaderboard('referrals')" class="cat-tab">Top Refs</button>
   </div>
  </div>
  <div id="leaderboard-list" class="space-y-2"></div>
@@ -368,199 +383,162 @@ body {
 
 <!-- ================= REFER MENU ================= -->
 <section id="refer-page" class="page-content hidden space-y-4">
-
- <div class="hero-wallet p-4 space-y-3 border-cyan-400/25">
+ <div class="hero-vault p-4 space-y-3">
   <div class="flex items-start justify-between gap-2">
    <div>
-    <span class="px-2 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/30 text-rose-300 text-[9px] font-black uppercase tracking-wider">Refer Menu</span>
+    <span class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-200 text-[9px] font-black">রেফার মেনু</span>
     <h2 class="text-lg font-black mt-1.5 leading-snug">প্রতি রেফারে <span class="text-amber-300">৳১০০.০০</span> বোনাস!</h2>
-    <p class="text-[10px] text-slate-300 mt-0.5">বন্ধুকে ইনভাইট করুন এবং ইনস্ট্যান্ট বোনাস পান।</p>
+    <p class="text-[10px] text-emerald-100/80 mt-0.5">বন্ধুকে ইনভাইট করুন এবং ইনস্ট্যান্ট বোনাস পান।</p>
    </div>
-   <div class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center shrink-0">
+   <div class="w-11 h-11 rounded-2xl bg-amber-400/15 flex items-center justify-center shrink-0">
     <i data-lucide="gift" class="w-5 h-5 text-amber-300"></i>
    </div>
   </div>
 
   <div class="grid grid-cols-2 gap-2.5 pt-1">
-   <div class="bg-slate-950/60 border border-white/10 rounded-2xl p-3 text-center">
-    <p id="ref-page-count" class="text-2xl font-black text-cyan-300">0</p>
-    <p class="text-[9px] text-slate-400 uppercase font-bold mt-0.5">Total Referrals</p>
+   <div class="bg-black/40 border border-amber-400/20 rounded-2xl p-3 text-center">
+    <p id="ref-page-count" class="text-2xl font-black text-emerald-300">0</p>
+    <p class="text-[9px] text-emerald-100/70 uppercase font-bold mt-0.5">মোট রেফার</p>
    </div>
-   <div class="bg-slate-950/60 border border-white/10 rounded-2xl p-3 text-center">
+   <div class="bg-black/40 border border-amber-400/20 rounded-2xl p-3 text-center">
     <p id="ref-page-bonus" class="text-2xl font-black text-amber-300">৳0</p>
-    <p class="text-[9px] text-slate-400 uppercase font-bold mt-0.5">Referral Bonus</p>
+    <p class="text-[9px] text-emerald-100/70 uppercase font-bold mt-0.5">রেফার বোনাস</p>
    </div>
   </div>
 
-  <div class="bg-slate-950/60 rounded-xl p-3 border border-white/10">
+  <!-- 10 Refer Goal -->
+  <div class="bg-black/45 rounded-xl p-3 border border-amber-400/20">
    <div class="flex justify-between text-[10px] font-bold mb-1.5">
-    <span class="text-slate-300">Withdraw Unlock Goal</span>
-    <span id="ref-goal-text" class="text-cyan-300">0 / 15 Refs</span>
+    <span class="text-emerald-100">ক্যাশ আউট আনলক গোল</span>
+    <span id="ref-goal-text" class="text-amber-300">0 / 10 Refs</span>
    </div>
-   <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden">
-    <div id="ref-goal-bar" class="h-full rounded-full bg-gradient-to-r from-cyan-400 via-purple-500 to-rose-500 transition-all duration-500" style="width:0%"></div>
+   <div class="w-full h-2 rounded-full bg-black/70 overflow-hidden">
+    <div id="ref-goal-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-amber-300 transition-all duration-500" style="width:0%"></div>
    </div>
-   <p id="ref-goal-status" class="text-[9px] text-amber-300 mt-1.5 font-semibold">ক্যাশ আউট চালু করতে ১৫টি রেফার পূর্ণ করুন।</p>
+   <p id="ref-goal-status" class="text-[9px] text-amber-200 mt-1.5 font-semibold">ক্যাশ আউট চালু করতে ১০টি রেফার পূর্ণ করুন।</p>
+  </div>
+
+  <!-- HIDDEN 7-DAY ADS BOOSTER CONDITION (Only visible when refs >= 10) -->
+  <div id="ref-hidden-ad-box" class="hidden bg-amber-500/10 rounded-xl p-3 border border-amber-400/40">
+   <div class="flex justify-between text-[10px] font-bold mb-1">
+    <span class="text-amber-200">ভেরিফিকেশন: ৭ দিন Ads Booster (২০ অ্যাড/দিন)</span>
+    <span id="ref-ad-days-text" class="text-emerald-300">0 / 7 Days</span>
+   </div>
+   <div class="w-full h-2 rounded-full bg-black/60 overflow-hidden">
+    <div id="ref-ad-days-bar" class="h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-500" style="width:0%"></div>
+   </div>
+   <p id="ref-ad-days-status" class="text-[9px] text-amber-200 mt-1 font-semibold"></p>
   </div>
 
   <div class="space-y-2">
-   <p class="text-[9px] font-black text-slate-300 uppercase tracking-widest">Your Referral Link</p>
-   <div class="flex items-center gap-2 bg-slate-950/80 border border-white/10 rounded-xl p-2">
-    <p id="ref-link" class="text-[10px] text-cyan-300 break-all flex-1 px-1"></p>
-    <button onclick="copyLink()" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-black shrink-0 flex items-center gap-1">
+   <p class="text-[9px] font-black text-amber-200/80 uppercase tracking-widest">আপনার রেফার লিংক</p>
+   <div class="flex items-center gap-2 bg-black/50 border border-amber-400/20 rounded-xl p-2">
+    <p id="ref-link" class="text-[10px] text-emerald-300 break-all flex-1 px-1"></p>
+    <button onclick="copyLink()" class="px-3 py-2 rounded-lg bg-emerald-500/20 text-[10px] font-black shrink-0 flex items-center gap-1">
      <i data-lucide="copy" class="w-3 h-3"></i> Copy
     </button>
    </div>
    <div class="grid grid-cols-2 gap-2 pt-1">
-    <button onclick="copyLink()" class="py-3 rounded-xl bg-slate-800 border border-white/10 text-[11px] font-black flex items-center justify-center gap-1.5 active:scale-95 transition">
-     <i data-lucide="link-2" class="w-3.5 h-3.5 text-cyan-300"></i> COPY LINK
+    <button onclick="copyLink()" class="py-3 rounded-xl bg-emerald-900/70 border border-amber-400/25 text-[11px] font-black flex items-center justify-center gap-1.5">
+     <i data-lucide="link-2" class="w-3.5 h-3.5 text-amber-300"></i> COPY LINK
     </button>
-    <button onclick="shareRefTelegram()" class="py-3 neon-btn text-[11px] flex items-center justify-center gap-1.5">
+    <button onclick="shareRefTelegram()" class="py-3 gold-btn text-[11px] flex items-center justify-center gap-1.5">
      <i data-lucide="send" class="w-3.5 h-3.5"></i> SHARE NOW
     </button>
    </div>
   </div>
  </div>
-
- <div class="glass-card p-4 space-y-2.5">
-  <h3 class="text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
-   <i data-lucide="target" class="w-4 h-4 text-rose-400"></i> Referral Milestones
-  </h3>
-  <div class="grid grid-cols-3 gap-2 text-center">
-   <div id="ms-5" class="bg-slate-950/60 border border-white/10 rounded-xl p-2.5 opacity-60">
-    <p class="text-xs font-black text-amber-300">5 Refs</p>
-    <p class="text-[9px] text-slate-300 mt-0.5">৳500 Bonus</p>
-   </div>
-   <div id="ms-10" class="bg-slate-950/60 border border-white/10 rounded-xl p-2.5 opacity-60">
-    <p class="text-xs font-black text-cyan-300">10 Refs</p>
-    <p class="text-[9px] text-slate-300 mt-0.5">Badge + ৳1000</p>
-   </div>
-   <div id="ms-15" class="bg-slate-950/60 border border-white/10 rounded-xl p-2.5 opacity-60">
-    <p class="text-xs font-black text-emerald-400">15 Refs</p>
-    <p class="text-[9px] text-slate-300 mt-0.5">Withdraw Open</p>
-   </div>
-  </div>
- </div>
-
- <div class="glass-card p-4 space-y-2.5">
-  <h3 class="text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
-   <i data-lucide="sparkles" class="w-4 h-4 text-cyan-300"></i> কীভাবে রেফার করবেন?
-  </h3>
-  <div class="space-y-2 text-[11px] text-slate-300">
-   <div class="flex items-center gap-2.5 bg-slate-950/50 p-2.5 rounded-xl border border-white/5">
-    <span class="w-5 h-5 rounded-full bg-rose-500/20 text-rose-300 font-black text-[10px] flex items-center justify-center shrink-0">1</span>
-    <span>আপনার রেফার লিংকটি কপি করুন অথবা <b>SHARE NOW</b>-এ ক্লিক করুন।</span>
-   </div>
-   <div class="flex items-center gap-2.5 bg-slate-950/50 p-2.5 rounded-xl border border-white/5">
-    <span class="w-5 h-5 rounded-full bg-purple-500/20 text-purple-300 font-black text-[10px] flex items-center justify-center shrink-0">2</span>
-    <span>বন্ধুরা আপনার লিংকে জয়েন করলেই আপনার ব্যালেন্সে ৳১০০ যোগ হবে।</span>
-   </div>
-   <div class="flex items-center gap-2.5 bg-slate-950/50 p-2.5 rounded-xl border border-white/5">
-    <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 font-black text-[10px] flex items-center justify-center shrink-0">3</span>
-    <span>১৫টি রেফার পূর্ণ হলেই বিকাশ/নগদে ক্যাশ আউট করতে পারবেন।</span>
-   </div>
-  </div>
- </div>
-
 </section>
 
 <!-- ================= WALLET ================= -->
-<section id="wallet-page" class="page-content hidden space-y-5">
+<section id="wallet-page" class="page-content hidden space-y-4">
+ <div class="royal-card p-5 space-y-3.5 border-amber-400/35">
+  <h3 class="text-center text-xs font-black uppercase tracking-widest text-amber-300">ক্যাশ আউট রিকোয়েস্ট</h3>
 
- <div class="glass-card p-5 space-y-3.5 border-rose-500/20">
-  <h3 class="text-center text-xs font-black uppercase tracking-widest text-rose-400">Cashout Request</h3>
+  <!-- HIDDEN 7-DAY ADS BOOSTER CONDITION ON WALLET (Only shown after 10 referrals) -->
+  <div id="wallet-hidden-ad-box" class="hidden bg-amber-500/10 rounded-xl p-3 border border-amber-400/45 space-y-1.5">
+   <div class="flex justify-between text-[10px] font-bold">
+    <span class="text-amber-200 flex items-center gap-1"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i> ৭ দিন Ads Booster (২০ অ্যাড/দিন)</span>
+    <span id="wallet-ad-days-text" class="text-emerald-300">0 / 7 দিন</span>
+   </div>
+   <div class="w-full h-2 rounded-full bg-black/60 overflow-hidden">
+    <div id="wallet-ad-days-bar" class="h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-500" style="width:0%"></div>
+   </div>
+   <p id="wallet-ad-days-status" class="text-[10px] text-amber-100 font-semibold"></p>
+  </div>
+
   <select id="gateway" class="w-full p-3.5 rounded-xl text-xs">
    <option value="Bkash">বিকাশ (Bkash)</option>
    <option value="Nagad">নগদ (Nagad)</option>
   </select>
   <input id="amt" type="number" placeholder="উইথড্র পরিমাণ (মিনিমাম ৫০০৳)" class="w-full p-3.5 rounded-xl text-xs">
   <input id="num" type="tel" maxlength="11" placeholder="আপনার একাউন্ট নম্বর (01XXXXXXXXX)" class="w-full p-3.5 rounded-xl text-xs">
-  <button id="withdraw-btn" onclick="submitWithdraw()" class="w-full py-3.5 neon-btn text-xs">ক্যাশ আউট করুন</button>
-  <p class="text-[10px] text-center text-slate-400">Min ৳500 •</p>
+  <button id="withdraw-btn" onclick="submitWithdraw()" class="w-full py-3.5 gold-btn text-xs">ক্যাশ আউট করুন</button>
+  <p class="text-[10px] text-center text-emerald-200/70">মিনিমাম ৳৫০০ • ২৪ ঘণ্টার মধ্যে পেমেন্ট</p>
  </div>
 
- <div class="glass-card p-4 space-y-2.5">
+ <div class="royal-card p-4 space-y-2.5">
   <div class="flex justify-between items-center">
-   <h3 class="text-xs font-black uppercase tracking-wider text-emerald-300">Earning History</h3>
-   <span class="text-[9px] text-slate-400">Latest Records</span>
+   <h3 class="text-xs font-black text-emerald-300">আয়ের হিস্ট্রি</h3>
+   <span class="text-[9px] text-emerald-200/60">Latest Records</span>
   </div>
   <div id="earning-history-list" class="space-y-2 max-h-56 overflow-y-auto">
-   <p class="text-xs text-slate-400 text-center py-3">এখনো কোনো আয়ের রেকর্ড নেই।</p>
+   <p class="text-xs text-emerald-200/60 text-center py-3">এখনো কোনো আয়ের রেকর্ড নেই।</p>
   </div>
  </div>
 
  <div class="space-y-2.5">
   <div class="flex justify-between items-center px-1">
-   <h3 class="text-xs font-black uppercase tracking-wider">Withdraw History</h3>
-   <span class="text-[9px] font-black text-cyan-300">Approved Feed</span>
+   <h3 class="text-xs font-black text-amber-300">উইথড্র হিস্ট্রি</h3>
+   <span class="text-[9px] font-black text-emerald-300">Approved Feed</span>
   </div>
-  <div id="sample-withdraw-history" class="glass-card p-3 space-y-2 max-h-80 overflow-y-auto"></div>
-  <button id="history-more" onclick="loadMoreHistory()" class="w-full py-3 neon-btn text-[11px]">LOAD MORE HISTORY</button>
+  <div id="sample-withdraw-history" class="royal-card p-3 space-y-2 max-h-80 overflow-y-auto"></div>
+  <button id="history-more" onclick="loadMoreHistory()" class="w-full py-3 gold-btn text-[11px]">LOAD MORE HISTORY</button>
  </div>
-
 </section>
 
 <!-- ================= ACCOUNT ================= -->
-<section id="profile-page" class="page-content hidden space-y-5">
-
- <div class="glass-card p-5 text-center border-purple-500/25">
-  <div class="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center mb-3 bg-gradient-to-tr from-rose-500 via-purple-500 to-cyan-400 shadow-lg shadow-purple-500/30">
-   <i data-lucide="user" class="w-8 h-8"></i>
+<section id="profile-page" class="page-content hidden space-y-4">
+ <div class="royal-card p-5 text-center border-amber-400/30">
+  <div class="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center mb-3 bg-gradient-to-tr from-emerald-500 to-amber-400 shadow-lg">
+   <i data-lucide="crown" class="w-8 h-8 text-[#052e23]"></i>
   </div>
-  <h2 id="u-name" class="text-base font-black uppercase tracking-wide">FULL CASH USER</h2>
-  <p id="u-id" class="text-[10px] text-slate-400 font-mono mt-0.5"></p>
+  <h2 id="u-name" class="text-base font-black text-amber-300">মানি মেকার সদস্য</h2>
+  <p id="u-id" class="text-[10px] text-emerald-200/70 font-mono mt-0.5"></p>
   <div class="grid grid-cols-2 gap-2.5 mt-4">
-   <div class="glass-card p-3">
-    <p id="stat-ref" class="text-xl font-black text-cyan-300">0</p>
-    <p class="text-[9px] text-slate-400 uppercase font-bold">Referrals</p>
+   <div class="bg-black/40 border border-amber-400/20 rounded-xl p-3">
+    <p id="stat-ref" class="text-xl font-black text-emerald-300">0</p>
+    <p class="text-[9px] text-emerald-100/70 font-bold">মোট রেফার</p>
    </div>
-   <div class="glass-card p-3">
+   <div class="bg-black/40 border border-amber-400/20 rounded-xl p-3">
     <p id="stat-earn" class="text-xl font-black text-amber-300">৳0</p>
-    <p class="text-[9px] text-slate-400 uppercase font-bold">Ref Bonus</p>
+    <p class="text-[9px] text-emerald-100/70 font-bold">রেফার বোনাস</p>
    </div>
   </div>
  </div>
-
- <button onclick="navTo('refer-page')" class="glass-card p-4 w-full flex justify-between items-center text-left border-cyan-400/25">
-  <div class="flex items-center gap-3">
-   <div class="w-10 h-10 rounded-xl bg-cyan-500/15 flex items-center justify-center">
-    <i data-lucide="user-plus" class="w-5 h-5 text-cyan-300"></i>
-   </div>
-   <div>
-    <p class="text-xs font-black">Open Refer Menu</p>
-    <p class="text-[10px] text-slate-400">লিংক কপি, শেয়ার ও মাইলস্টোন দেখুন</p>
-   </div>
-  </div>
-  <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
- </button>
 
  <div class="space-y-2">
-  <div onclick="openTelegram('https://t.me/fullcashmoney')" class="glass-card p-3.5 flex justify-between items-center cursor-pointer">
-   <span class="text-xs font-bold flex items-center gap-2">
-    <i data-lucide="headset" class="w-4 h-4 text-cyan-300"></i> Support Center
-   </span>
-   <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+  <div onclick="openTelegram('https://t.me/fullcashmoney')" class="royal-card p-3.5 flex justify-between items-center cursor-pointer">
+   <span class="text-xs font-bold flex items-center gap-2"><i data-lucide="headset" class="w-4 h-4 text-amber-300"></i> সাপোর্ট সেন্টার</span>
+   <i data-lucide="chevron-right" class="w-4 h-4 text-emerald-300"></i>
   </div>
-  <div onclick="openTelegram('https://t.me/fullcashmoney1')" class="glass-card p-3.5 flex justify-between items-center cursor-pointer">
-   <span class="text-xs font-bold flex items-center gap-2">
-    <i data-lucide="badge-check" class="w-4 h-4 text-emerald-400"></i> Payment Proof Channel
-   </span>
-   <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+  <div onclick="openTelegram('https://t.me/fullcashmoney1')" class="royal-card p-3.5 flex justify-between items-center cursor-pointer">
+   <span class="text-xs font-bold flex items-center gap-2"><i data-lucide="badge-check" class="w-4 h-4 text-emerald-400"></i> পেমেন্ট প্রুফ চ্যানেল</span>
+   <i data-lucide="chevron-right" class="w-4 h-4 text-emerald-300"></i>
   </div>
  </div>
-
 </section>
 
 </main>
 
 <!-- NOTIFICATION DRAWER -->
 <div id="notif-drawer" class="hidden drawer-backdrop flex items-end justify-center" onclick="if(event.target===this)toggleNotifications(false)">
- <div class="w-full max-w-md glass-card rounded-b-none p-5 space-y-3 max-h-[75vh] overflow-y-auto">
+ <div class="w-full max-w-md royal-card rounded-b-none p-5 space-y-3 max-h-[75vh] overflow-y-auto">
   <div class="flex justify-between items-center">
-   <h3 class="text-sm font-black uppercase tracking-wider flex items-center gap-2">
-    <i data-lucide="bell-ring" class="w-4 h-4 text-cyan-300"></i> Notification Center
+   <h3 class="text-sm font-black text-amber-300 flex items-center gap-2">
+    <i data-lucide="bell-ring" class="w-4 h-4"></i> নোটিফিকেশন
    </h3>
-   <button onclick="toggleNotifications(false)" class="text-xs text-slate-400 font-bold">Close</button>
+   <button onclick="toggleNotifications(false)" class="text-xs text-emerald-300 font-bold">বন্ধ করুন</button>
   </div>
   <div id="notif-list" class="space-y-2"></div>
  </div>
@@ -569,34 +547,31 @@ body {
 <!-- BOTTOM NAV -->
 <nav class="fixed bottom-0 left-0 right-0 nav-shell px-2 py-2 z-50">
  <div class="max-w-md mx-auto grid grid-cols-6 gap-1">
-  <button data-page="home-page" onclick="navTo('home-page',this)" class="nav-btn active">
-   <span class="nav-pill"><i data-lucide="layout-grid" class="w-4 h-4"></i></span>
-   <span>Home</span>
+  <button data-page="home-page" onclick="navTo('home-page')" class="nav-btn active">
+   <span class="nav-pill"><i data-lucide="layout-grid" class="w-4 h-4"></i></span><span>হোম</span>
   </button>
-  <button data-page="tasks-page" onclick="navTo('tasks-page',this)" class="nav-btn">
-   <span class="nav-pill"><i data-lucide="list-checks" class="w-4 h-4"></i></span>
-   <span>Tasks</span>
+  <button data-page="tasks-page" onclick="navTo('tasks-page')" class="nav-btn">
+   <span class="nav-pill"><i data-lucide="list-checks" class="w-4 h-4"></i></span><span>টাস্ক</span>
   </button>
-  <button data-page="spin-page" onclick="navTo('spin-page',this)" class="nav-btn">
-   <span class="nav-pill"><i data-lucide="disc-3" class="w-4 h-4"></i></span>
-   <span>Spin</span>
+  <button data-page="spin-page" onclick="navTo('spin-page')" class="nav-btn">
+   <span class="nav-pill"><i data-lucide="disc-3" class="w-4 h-4"></i></span><span>স্পিন</span>
   </button>
-  <button data-page="refer-page" onclick="navTo('refer-page',this)" class="nav-btn">
-   <span class="nav-pill"><i data-lucide="user-plus" class="w-4 h-4"></i></span>
-   <span>Refer</span>
+  <button data-page="refer-page" onclick="navTo('refer-page')" class="nav-btn">
+   <span class="nav-pill"><i data-lucide="user-plus" class="w-4 h-4"></i></span><span>রেফার</span>
   </button>
-  <button data-page="wallet-page" onclick="navTo('wallet-page',this)" class="nav-btn">
-   <span class="nav-pill"><i data-lucide="wallet-cards" class="w-4 h-4"></i></span>
-   <span>Wallet</span>
+  <button data-page="wallet-page" onclick="navTo('wallet-page')" class="nav-btn">
+   <span class="nav-pill"><i data-lucide="wallet-cards" class="w-4 h-4"></i></span><span>ওয়ালেট</span>
   </button>
-  <button data-page="profile-page" onclick="navTo('profile-page',this)" class="nav-btn">
-   <span class="nav-pill"><i data-lucide="circle-user-round" class="w-4 h-4"></i></span>
-   <span>Account</span>
+  <button data-page="profile-page" onclick="navTo('profile-page')" class="nav-btn">
+   <span class="nav-pill"><i data-lucide="circle-user-round" class="w-4 h-4"></i></span><span>প্রোফাইল</span>
   </button>
  </div>
- <div class="max-w-md mx-auto mt-1 flex justify-center">
-  <button data-page="leaderboard-page" onclick="navTo('leaderboard-page',this)" class="text-[10px] font-bold text-slate-400 hover:text-white flex items-center gap-1">
-   <i data-lucide="trophy" class="w-3.5 h-3.5 text-amber-400"></i> Top 10 Leaderboard
+ <div class="max-w-md mx-auto mt-1 flex justify-center gap-5">
+  <button data-page="leaderboard-page" onclick="navTo('leaderboard-page')" class="text-[10px] font-bold text-emerald-200 flex items-center gap-1">
+   <i data-lucide="trophy" class="w-3.5 h-3.5 text-amber-300"></i> লিডারবোর্ড
+  </button>
+  <button data-page="bonus-page" onclick="navTo('bonus-page')" class="text-[10px] font-bold text-emerald-200 flex items-center gap-1">
+   <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i> স্ক্র্যাচ কার্ড
   </button>
  </div>
 </nav>
@@ -610,14 +585,14 @@ import {
 } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
 
 const firebaseConfig = {
- apiKey:"AIzaSyAf4t5IThVzcRZUOrBs6ZR3k3xxebBlfHM",
- authDomain:"full-cash-8f490.firebaseapp.com",
- databaseURL:"https://full-cash-8f490-default-rtdb.firebaseio.com",
- projectId:"full-cash-8f490",
- storageBucket:"full-cash-8f490.firebasestorage.app",
- messagingSenderId:"384216865539",
- appId:"1:384216865539:web:ab1b53fc56d23c494d2736",
- measurementId:"G-MKL843MMC8"
+ apiKey: "AIzaSyDhcIdhCj4_D6CNSUVx5r4g7vIOzxQsUeM",
+ authDomain: "moneykingdom-8f991.firebaseapp.com",
+ databaseURL: "https://moneykingdom-8f991-default-rtdb.firebaseio.com",
+ projectId: "moneykingdom-8f991",
+ storageBucket: "moneykingdom-8f991.firebasestorage.app",
+ messagingSenderId: "674650842800",
+ appId: "1:674650842800:web:42222218333d6e921e7d75",
+ measurementId: "G-2K2RSL04NE"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -626,8 +601,11 @@ const tg = window.Telegram?.WebApp;
 const uid = tg?.initDataUnsafe?.user?.id?.toString() || "dev_user";
 const $ = id => document.getElementById(id);
 
-const BOOST_MULTIPLIER = 15;
+const REQUIRED_REFERS = 10;
+const DAILY_ADS_GOAL = 20;
+const REQUIRED_AD_BOOSTER_DAYS = 7;
 const REFERRAL_BONUS = 100;
+const BOOST_MULTIPLIER = 15;
 
 let userData = null;
 let currentCategory = 'all';
@@ -645,19 +623,18 @@ const BADGES = [
 ];
 
 const SPIN_REWARDS = [
- { label:'৳20', amount:20, color:'#ff2d75' },
- { label:'৳50', amount:50, color:'#9b5cff' },
- { label:'৳30', amount:30, color:'#00cfff' },
- { label:'৳100',amount:100,color:'#f59e0b' },
+ { label:'৳20', amount:20, color:'#047857' },
+ { label:'৳50', amount:50, color:'#d97706' },
+ { label:'৳30', amount:30, color:'#065f46' },
+ { label:'৳100',amount:100,color:'#b45309' },
  { label:'৳40', amount:40, color:'#10b981' },
- { label:'৳200',amount:200,color:'#ec4899' }
+ { label:'৳200',amount:200,color:'#f59e0b' }
 ];
 
 function alertUser(msg) {
  if (tg?.showAlert) tg.showAlert(msg);
  else alert(msg);
 }
-
 function openTelegram(url) {
  if (tg?.openTelegramLink) tg.openTelegramLink(url);
  else window.open(url, "_blank");
@@ -671,131 +648,148 @@ function getLevelInfo(tasksCount) {
  return { name:'BRONZE', cls:'level-bronze', next:10, pct:Math.min(100,Math.round((tasksCount/10)*100)), bonus:0 };
 }
 
+function getAdBoosterDaysCount() {
+ return Array.isArray(userData?.adBoosterDays) ? userData.adBoosterDays.length : 0;
+}
+
+function getTodayAdCount() {
+ const today = new Date().toDateString();
+ return userData?.lastDate === today ? (userData?.singleAdCount || 0) : 0;
+}
+
 async function creditReward(amount, source, note) {
- const tasksTotal = userData?.totalTasksCompleted || 0;
- const lvl = getLevelInfo(tasksTotal);
+ const lvl = getLevelInfo(userData?.totalTasksCompleted || 0);
  const boosted = Math.round(amount * (1 + lvl.bonus));
  const entry = { source, note, amount: boosted, at: new Date().toISOString() };
-
  try {
   await updateDoc(doc(db, "users", uid), {
    balance: increment(boosted),
    earningsHistory: arrayUnion(entry),
-   notifications: arrayUnion({
-    id: Date.now(),
-    title: `${source} Reward`,
-    body: `৳${boosted}.00 যোগ হয়েছে (${note})`,
-    read: false
-   })
+   notifications: arrayUnion({ id: Date.now(), title: `${source} বোনাস`, body: `৳${boosted}.00 যোগ হয়েছে`, read: false })
   });
  } catch (e) {
-  console.warn("Offline fallback credit:", e);
-  userData = {
-   ...(userData || {}),
-   balance: Number(userData?.balance || 0) + boosted,
-   earningsHistory: [entry, ...(userData?.earningsHistory || [])],
-   notifications: [{ id: Date.now(), title: source, body: `৳${boosted}.00 যোগ হয়েছে`, read: false }, ...(userData?.notifications || [])]
-  };
+  userData = { ...(userData||{}), balance: Number(userData?.balance||0)+boosted, earningsHistory:[entry, ...(userData?.earningsHistory||[])] };
   renderAll();
  }
  return boosted;
 }
+
+/* SCRATCH CARD */
+let scratchPrize = 0;
+let scratchDone = false;
+function initScratchCard() {
+ const canvas = $('scratch-canvas');
+ if (!canvas) return;
+ const today = new Date().toDateString();
+ if (userData?.lastScratchDate === today) {
+  $('scratch-prize-text').innerText = 'আজকের কার্ড শেষ!';
+  $('scratch-status').innerText = 'আগামীকাল আবার নতুন স্ক্র্যাচ কার্ড পাবেন।';
+  canvas.style.display = 'none';
+  return;
+ }
+ canvas.style.display = 'block';
+ const prizes = [15, 25, 40, 60, 80, 120];
+ scratchPrize = prizes[Math.floor(Math.random() * prizes.length)];
+ scratchDone = false;
+ $('scratch-prize-text').innerText = `৳${scratchPrize}.00`;
+ $('scratch-status').innerText = 'উপরের গোল্ডেন লেয়ারটি আঙুল দিয়ে ঘষুন';
+
+ const ctx = canvas.getContext('2d');
+ canvas.width = canvas.offsetWidth || 300;
+ canvas.height = canvas.offsetHeight || 110;
+ const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+ grad.addColorStop(0, '#d97706');
+ grad.addColorStop(0.5, '#fde68a');
+ grad.addColorStop(1, '#f59e0b');
+ ctx.fillStyle = grad;
+ ctx.fillRect(0, 0, canvas.width, canvas.height);
+ ctx.fillStyle = '#052e23';
+ ctx.font = 'bold 16px Hind Siliguri';
+ ctx.textAlign = 'center';
+ ctx.fillText('এখানে ঘষে বোনাস জিতুন 🎁', canvas.width / 2, canvas.height / 2 + 6);
+
+ const scratch = async (x, y) => {
+  if (scratchDone) return;
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.beginPath();
+  ctx.arc(x, y, 22, 0, Math.PI * 2);
+  ctx.fill();
+  const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+  let cleared = 0;
+  for (let i = 3; i < data.length; i += 16) if (data[i] === 0) cleared++;
+  if (cleared / (data.length / 16) > 0.42) {
+   scratchDone = true;
+   canvas.style.display = 'none';
+   try { await updateDoc(doc(db, "users", uid), { lastScratchDate: today }); }
+   catch { userData.lastScratchDate = today; }
+   const got = await creditReward(scratchPrize, "Scratch Card", "Daily VIP Gift");
+   $('scratch-status').innerText = `🎉 আপনি জিতেছেন ৳${got}.00!`;
+   alertUser(`স্ক্র্যাচ কার্ড থেকে ৳${got}.00 জিতেছেন!`);
+  }
+ };
+
+ const getPos = (e) => {
+  const r = canvas.getBoundingClientRect();
+  const pt = e.touches ? e.touches[0] : e;
+  return { x: pt.clientX - r.left, y: pt.clientY - r.top };
+ };
+ canvas.onmousemove = (e) => { if (e.buttons === 1) { const p = getPos(e); scratch(p.x, p.y); } };
+ canvas.ontouchmove = (e) => { e.preventDefault(); const p = getPos(e); scratch(p.x, p.y); };
+}
+window.resetScratchCard = initScratchCard;
 
 /* REFERRAL TRACKING */
 function extractReferrerId() {
  const tgParam = tg?.initDataUnsafe?.start_param?.toString().trim();
  const urlParam = new URLSearchParams(window.location.search).get("startapp")?.toString().trim();
  const candidate = tgParam || urlParam || "";
- if (!candidate || candidate === uid) return null;
- return candidate;
+ return (!candidate || candidate === uid) ? null : candidate;
 }
 
 async function processReferralIfNeeded(referrerId, userName) {
  if (!referrerId) return;
- const refLogId = `${referrerId}_${uid}`;
- const refLogRef = doc(db, "referrals", refLogId);
+ const refLogRef = doc(db, "referrals", `${referrerId}_${uid}`);
  const refUserRef = doc(db, "users", referrerId);
-
  try {
   const [logSnap, refUserSnap] = await Promise.all([getDoc(refLogRef), getDoc(refUserRef)]);
   if (logSnap.exists() || !refUserSnap.exists()) return;
-
-  await setDoc(refLogRef, {
-   referrerId,
-   referredUid: uid,
-   referredName: userName || "Cash Member",
-   bonus: REFERRAL_BONUS,
-   createdAt: serverTimestamp()
-  });
-
+  await setDoc(refLogRef, { referrerId, referredUid: uid, referredName: userName, bonus: REFERRAL_BONUS, createdAt: serverTimestamp() });
   await updateDoc(refUserRef, {
    totalRefer: increment(1),
    balance: increment(REFERRAL_BONUS),
-   earningsHistory: arrayUnion({
-    source: "Referral Bonus",
-    note: `Invited ${userName || uid}`,
-    amount: REFERRAL_BONUS,
-    at: new Date().toISOString()
-   }),
-   notifications: arrayUnion({
-    id: Date.now(),
-    title: "New Referral!",
-    body: `${userName || uid} আপনার লিংকে যুক্ত হয়েছে (+৳${REFERRAL_BONUS}.00)`,
-    read: false
-   })
+   earningsHistory: arrayUnion({ source: "Referral Bonus", note: `Invited ${userName}`, amount: REFERRAL_BONUS, at: new Date().toISOString() }),
+   notifications: arrayUnion({ id: Date.now(), title: "নতুন রেফার!", body: `${userName} জয়েন করেছেন (+৳${REFERRAL_BONUS})`, read: false })
   });
- } catch (e) {
-  console.warn("Referral credit failed (check Firestore rules):", e);
- }
+ } catch (e) { console.warn(e); }
 }
 
-/* STREAK & DAILY CHECK-IN */
+/* STREAK */
 function renderStreakGrid() {
  const grid = $('streak-grid');
  if (!grid || !userData) return;
  const streak = Math.min(7, userData.streakCount || 0);
  const today = new Date().toDateString();
  const checkedToday = userData.lastCheckinDate === today;
-
- const btn = $('checkin-btn');
- if (btn) {
-  btn.disabled = checkedToday;
-  btn.innerText = checkedToday ? 'Claimed' : 'Claim';
- }
-
+ $('checkin-btn').disabled = checkedToday;
+ $('checkin-btn').innerText = checkedToday ? 'Claimed' : 'ক্লেইম';
  grid.innerHTML = Array.from({ length: 7 }, (_, i) => {
   const day = i + 1;
-  const done = i < streak;
-  const isToday = day === (streak + (checkedToday ? 0 : 1));
-  const reward = day === 7 ? '৳150' : `৳${day * 15}`;
-  return `
-   <div class="streak-day ${done ? 'done' : ''} ${isToday ? 'today' : ''}">
-    <p class="text-[8px] font-black text-slate-300">D${day}</p>
-    <p class="text-[9px] font-black text-amber-300 mt-0.5">${reward}</p>
-   </div>
-  `;
+  return `<div class="streak-day ${i<streak?'done':''} ${day===(streak+(checkedToday?0:1))?'today':''}">
+   <p class="text-[8px] font-black text-emerald-100">D${day}</p>
+   <p class="text-[9px] font-black text-amber-300 mt-0.5">${day===7?'৳150':'৳'+(day*15)}</p>
+  </div>`;
  }).join('');
 }
 
 window.claimDailyCheckin = async () => {
  if (!userData) return;
  const today = new Date().toDateString();
- if (userData.lastCheckinDate === today) return alertUser("আজকের Check-in ইতিমধ্যে নেওয়া হয়েছে!");
-
+ if (userData.lastCheckinDate === today) return alertUser("আজকের চেক-ইন নেওয়া হয়েছে!");
  const nextStreak = ((userData.streakCount || 0) % 7) + 1;
- const baseReward = nextStreak === 7 ? 150 : nextStreak * 15;
-
- try {
-  await updateDoc(doc(db, "users", uid), {
-   streakCount: nextStreak,
-   lastCheckinDate: today
-  });
- } catch (e) {
-  userData.streakCount = nextStreak;
-  userData.lastCheckinDate = today;
- }
- const got = await creditReward(baseReward, "Daily Check-in", `Day ${nextStreak} Streak`);
- alertUser(`অভিনন্দন! Day ${nextStreak} Check-in বাবদ ৳${got}.00 যোগ হয়েছে।`);
+ try { await updateDoc(doc(db, "users", uid), { streakCount: nextStreak, lastCheckinDate: today }); }
+ catch { userData.streakCount = nextStreak; userData.lastCheckinDate = today; }
+ const got = await creditReward(nextStreak === 7 ? 150 : nextStreak * 15, "Daily Check-in", `Day ${nextStreak}`);
+ alertUser(`Day ${nextStreak} বোনাস ৳${got}.00 যোগ হয়েছে!`);
 };
 
 /* BADGES */
@@ -806,36 +800,29 @@ function renderBadges() {
  grid.innerHTML = BADGES.map(b => {
   const ok = b.req(userData);
   if (ok) unlocked++;
-  return `
-   <div class="glass-card p-2 text-center ${ok ? 'border-amber-400/50 bg-amber-500/10' : 'opacity-40'}">
-    <i data-lucide="${b.icon}" class="w-4 h-4 mx-auto ${ok ? 'text-amber-300' : 'text-slate-400'}"></i>
-    <p class="text-[8px] font-black mt-1 leading-tight">${b.label}</p>
-   </div>
-  `;
+  return `<div class="royal-card p-2 text-center ${ok?'border-amber-400/60 bg-amber-500/15':'opacity-40'}">
+   <i data-lucide="${b.icon}" class="w-4 h-4 mx-auto ${ok?'text-amber-300':'text-emerald-200'}"></i>
+   <p class="text-[8px] font-black mt-1">${b.label}</p>
+  </div>`;
  }).join('');
  $('badge-count-label').innerText = `${unlocked} / ${BADGES.length} Unlocked`;
  if (window.lucide) lucide.createIcons();
 }
 
-/* CATEGORIZED TASKS */
+/* TASKS */
 const TASK_ITEMS = [
- { id:'group', cat:'social', title:'Official Channel', sub:'Join & stay active', reward:70, url:'https://t.me/fullcashmoney3', isJoin:true },
- { id:'pay',   cat:'social', title:'Payment Proof Channel', sub:'Verify live proofs', reward:70, url:'https://t.me/fullcashmoney1', isJoin:true },
- { id:'v1',    cat:'ads',    title:'Sponsor Link', sub:'Watch sponsor post', reward:70, url:'https://t.me/makemoneyonlin92', isJoin:true },
- { id:'v2',    cat:'ads',    title:'কাজের নিয়ম দেখুন', sub:'30s verification', reward:70, url:'https://t.me/fullcashmoney2', isJoin:true },
- { id:1, cat:'mission', title:'Daily Mission 01', sub:'30s visit task', reward:50, url:'https://auctionr.org/4/e0641b658578f8d31e954fe8c39a8b28' },
- { id:2, cat:'mission', title:'Daily Mission 02', sub:'30s visit task', reward:50, url:'https://uplcm.com/4/11172050' },
- { id:3, cat:'mission', title:'Daily Mission 03', sub:'30s visit task', reward:50, url:'https://auctionr.org/4/e0641b658578f8d31e954fe8c39a8b28' },
- { id:4, cat:'mission', title:'Daily Mission 04', sub:'30s visit task', reward:50, url:'https://uplcm.com/4/11172050' },
- { id:5, cat:'mission', title:'Daily Mission 05', sub:'30s visit task', reward:50, url:'https://uplcm.com/4/11172050' },
- { id:'ref-card', cat:'referral', title:'Invite Friends (৳100/Ref)', sub:'Share your startapp link', reward:100, action:'refer' }
+ { id:'group', cat:'social', title:'অফিশিয়াল চ্যানেল', sub:'Join & stay active', reward:70, url:'https://t.me/fullcashmoney3', isJoin:true },
+ { id:'pay',   cat:'social', title:'পেমেন্ট প্রুফ চ্যানেল', sub:'Verify live proofs', reward:70, url:'https://t.me/fullcashmoney1', isJoin:true },
+ { id:'v1',    cat:'ads',    title:'স্পন্সর লিংক', sub:'Watch sponsor post', reward:70, url:'https://t.me/makemoneyonlin92', isJoin:true },
+ { id:1, cat:'mission', title:'ডেইলি মিশন ০১', sub:'30s visit task', reward:50, url:'https://auctionr.org/4/e0641b658578f8d31e954fe8c39a8b28' },
+ { id:2, cat:'mission', title:'ডেইলি মিশন ০২', sub:'30s visit task', reward:50, url:'https://uplcm.com/4/11172050' },
+ { id:3, cat:'mission', title:'ডেইলি মিশন ০৩', sub:'30s visit task', reward:50, url:'https://auctionr.org/4/e0641b658578f8d31e954fe8c39a8b28' },
+ { id:'ref-card', cat:'referral', title:'বন্ধুদের ইনভাইট করুন (৳১০০/রেফার)', sub:'Share link', reward:100, action:'refer' }
 ];
 
 window.filterTasks = (cat) => {
  currentCategory = cat;
- document.querySelectorAll('.cat-tab').forEach(b => {
-  if (b.dataset.cat) b.classList.toggle('active', b.dataset.cat === cat);
- });
+ document.querySelectorAll('.cat-tab').forEach(b => { if (b.dataset.cat) b.classList.toggle('active', b.dataset.cat === cat); });
  renderCategorizedTasks();
 };
 
@@ -845,70 +832,45 @@ function renderCategorizedTasks() {
  const today = new Date().toDateString();
  const missionDone = userData.lastDate === today ? (userData.tasksDone || []) : [];
  const joined = userData.joinedBonus || [];
-
- const items = TASK_ITEMS.filter(t => currentCategory === 'all' || t.cat === currentCategory);
- box.innerHTML = items.map(t => {
+ box.innerHTML = TASK_ITEMS.filter(t => currentCategory==='all' || t.cat===currentCategory).map(t => {
   if (t.action === 'refer') {
-   return `
-    <div class="glass-card p-3.5 flex justify-between items-center">
-     <div>
-      <p class="text-xs font-bold">${t.title}</p>
-      <p class="text-[10px] text-cyan-300">${t.sub}</p>
-     </div>
-     <button onclick="navTo('refer-page')" class="neon-btn px-3.5 py-2 text-[10px]">Invite</button>
-    </div>`;
+   return `<div class="royal-card p-3.5 flex justify-between items-center">
+    <div><p class="text-xs font-bold">${t.title}</p><p class="text-[10px] text-amber-300">${t.sub}</p></div>
+    <button onclick="navTo('refer-page')" class="gold-btn px-3.5 py-2 text-[10px]">Invite</button>
+   </div>`;
   }
   const done = t.isJoin ? joined.includes(t.id) : missionDone.includes(t.id);
   const running = !!activeTimers[t.id];
-  return `
-   <div class="glass-card p-3.5 flex justify-between items-center ${done ? 'opacity-55' : ''}">
-    <div>
-     <p class="text-xs font-bold">${t.title}</p>
-     <p class="text-[10px] text-amber-300 font-bold">+৳${t.reward}.00 • <span class="text-slate-400 uppercase">${t.cat}</span></p>
-    </div>
-    <button id="tbtn-${t.id}" ${done || running ? 'disabled' : ''} onclick="startTaskItem('${t.id}')" class="px-3.5 py-2 text-[10px] ${done || running ? 'bg-slate-800 rounded-xl font-bold' : 'neon-btn'}">
-     ${done ? 'DONE' : running ? activeTimers[t.id] + 's' : 'START'}
-    </button>
-   </div>`;
+  return `<div class="royal-card p-3.5 flex justify-between items-center ${done?'opacity-50':''}">
+   <div><p class="text-xs font-bold">${t.title}</p><p class="text-[10px] text-amber-300 font-bold">+৳${t.reward}.00</p></div>
+   <button ${done||running?'disabled':''} onclick="startTaskItem('${t.id}')" class="px-3.5 py-2 text-[10px] ${done||running?'bg-black/40 rounded-xl font-bold':'gold-btn'}">
+    ${done?'DONE':running?activeTimers[t.id]+'s':'START'}
+   </button>
+  </div>`;
  }).join('');
 }
 
 window.startTaskItem = async (id) => {
  const item = TASK_ITEMS.find(x => String(x.id) === String(id));
  if (!item || !userData) return;
-
  if (item.url?.includes('t.me')) openTelegram(item.url);
  else if (tg?.openLink) tg.openLink(item.url);
  else window.open(item.url, '_blank');
 
- const secs = item.isJoin ? 4 : 30;
- activeTimers[id] = secs;
+ activeTimers[id] = item.isJoin ? 4 : 30;
  renderCategorizedTasks();
-
  const timer = setInterval(async () => {
-  activeTimers[id] = (activeTimers[id] || 1) - 1;
+  activeTimers[id]--;
   renderCategorizedTasks();
   if (activeTimers[id] <= 0) {
-   clearInterval(timer);
-   delete activeTimers[id];
+   clearInterval(timer); delete activeTimers[id];
    const today = new Date().toDateString();
    try {
-    if (item.isJoin) {
-     await updateDoc(doc(db, "users", uid), {
-      joinedBonus: arrayUnion(item.id),
-      totalTasksCompleted: increment(1)
-     });
-    } else {
-     await updateDoc(doc(db, "users", uid), {
-      tasksDone: arrayUnion(item.id),
-      lastDate: today,
-      totalTasksCompleted: increment(1)
-     });
-    }
-   } catch (e) {
-    userData.totalTasksCompleted = (userData.totalTasksCompleted || 0) + 1;
-   }
-   const got = await creditReward(item.reward, item.title, "Task Completed");
+    await updateDoc(doc(db, "users", uid), item.isJoin
+     ? { joinedBonus: arrayUnion(item.id), totalTasksCompleted: increment(1) }
+     : { tasksDone: arrayUnion(item.id), lastDate: today, totalTasksCompleted: increment(1) });
+   } catch {}
+   const got = await creditReward(item.reward, item.title, "Task Done");
    alertUser(`৳${got}.00 বোনাস যোগ হয়েছে!`);
    renderCategorizedTasks();
   }
@@ -917,54 +879,34 @@ window.startTaskItem = async (id) => {
 
 /* LUCKY SPIN */
 function drawWheel() {
- const canvas = $('spin-wheel');
- if (!canvas) return;
- const ctx = canvas.getContext('2d');
- const cx = 120, cy = 120, r = 116;
+ const c = $('spin-wheel'); if (!c) return;
+ const ctx = c.getContext('2d');
  const step = (Math.PI * 2) / SPIN_REWARDS.length;
  ctx.clearRect(0, 0, 240, 240);
  SPIN_REWARDS.forEach((seg, i) => {
-  ctx.beginPath();
-  ctx.moveTo(cx, cy);
-  ctx.arc(cx, cy, r, i * step, (i + 1) * step);
-  ctx.fillStyle = seg.color;
-  ctx.fill();
-  ctx.save();
-  ctx.translate(cx, cy);
-  ctx.rotate(i * step + step / 2);
-  ctx.fillStyle = '#fff';
-  ctx.font = '900 14px Outfit';
-  ctx.fillText(seg.label, 58, 5);
+  ctx.beginPath(); ctx.moveTo(120, 120);
+  ctx.arc(120, 120, 116, i * step, (i + 1) * step);
+  ctx.fillStyle = seg.color; ctx.fill();
+  ctx.save(); ctx.translate(120, 120); ctx.rotate(i * step + step / 2);
+  ctx.fillStyle = '#fff'; ctx.font = '900 14px Outfit'; ctx.fillText(seg.label, 58, 5);
   ctx.restore();
  });
 }
-
 window.runLuckySpin = async () => {
  if (isSpinning || !userData) return;
  const today = new Date().toDateString();
- if (userData.lastSpinDate === today) {
-  return alertUser("আজকের Lucky Spin ইতিমধ্যে ব্যবহার করা হয়েছে!");
- }
- isSpinning = true;
- $('spin-btn').disabled = true;
-
+ if (userData.lastSpinDate === today) return alertUser("আজকের স্পিন শেষ হয়েছে!");
+ isSpinning = true; $('spin-btn').disabled = true;
  const idx = Math.floor(Math.random() * SPIN_REWARDS.length);
  const reward = SPIN_REWARDS[idx];
- const deg = 1440 + (360 - (idx * 60 + 30));
- $('spin-wheel').style.transform = `rotate(${deg}deg)`;
-
+ $('spin-wheel').style.transform = `rotate(${1440 + (360 - (idx * 60 + 30))}deg)`;
  setTimeout(async () => {
-  try {
-   await updateDoc(doc(db, "users", uid), { lastSpinDate: today });
-  } catch (e) {
-   userData.lastSpinDate = today;
-  }
+  try { await updateDoc(doc(db, "users", uid), { lastSpinDate: today }); }
+  catch { userData.lastSpinDate = today; }
   const got = await creditReward(reward.amount, "Lucky Spin", "Wheel Prize");
   $('spin-status').innerText = `🎉 আপনি জিতেছেন ৳${got}.00!`;
-  alertUser(`Lucky Spin Prize: ৳${got}.00!`);
-  isSpinning = false;
-  $('spin-btn').disabled = false;
-  renderAll();
+  alertUser(`Lucky Spin: ৳${got}.00!`);
+  isSpinning = false; $('spin-btn').disabled = false;
  }, 4300);
 };
 
@@ -975,225 +917,181 @@ window.switchLeaderboard = (mode) => {
  $('lb-ref-btn').classList.toggle('active', mode === 'referrals');
  renderLeaderboard();
 };
-
 function renderLeaderboard() {
- const list = $('leaderboard-list');
- if (!list) return;
-
+ const list = $('leaderboard-list'); if (!list) return;
  const field = leaderboardMode === 'earners' ? 'balance' : 'totalRefer';
- const fallbackUsers = [
-  { name:'Rakib Hasan', balance: 990, totalRefer: 4 },
-  { name:'Mim Akter',   balance: 860, totalRefer: 4 },
-  { name:'Sabbir Ahmed',balance: 745, totalRefer: 3 },
-  { name:'Nusrat Jahan',balance: 655, totalRefer: 3 },
-  { name:'Tanvir Islam',balance: 560, totalRefer: 2 },
-  { name:'Sumaiya Roy', balance: 480, totalRefer: 2 },
-  { name:'Mehedi Raj',  balance: 430, totalRefer: 2 },
-  { name:'Farhana Yas', balance: 390, totalRefer: 1 },
-  { name:'Arif Mahmud', balance: 350, totalRefer: 1 },
-  { name:'Tania Nova',  balance: 320, totalRefer: 1 }
+ const fallback = [
+  { name:'Rakib Hasan', balance:990, totalRefer:12 }, { name:'Mim Akter', balance:860, totalRefer:10 },
+  { name:'Sabbir Ahmed', balance:745, totalRefer:8 }, { name:'Nusrat Jahan', balance:655, totalRefer:7 }
  ];
-
- const drawRows = (rows) => {
-  const sorted = [...rows]
-   .map(u => ({
-    name: u.name || `User ${u.uid || ''}`,
-    boostedVal: Number(u[field] || 0) * (leaderboardMode === 'earners' ? BOOST_MULTIPLIER : 1)
-   }))
-   .sort((a, b) => b.boostedVal - a.boostedVal)
-   .slice(0, 10);
-
-  list.innerHTML = sorted.map((u, i) => `
-   <div class="glass-card p-3 flex justify-between items-center">
-    <div class="flex items-center gap-3">
-     <span class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-black ${i<3?'bg-amber-400 text-slate-950':'bg-slate-800 text-slate-300'}">${i+1}</span>
-     <div>
-      <p class="text-xs font-bold">${u.name}</p>
-      <p class="text-[9px] text-slate-400"></p>
-     </div>
-    </div>
-    <span class="text-xs font-black ${leaderboardMode==='earners'?'text-emerald-400':'text-cyan-300'}">
-     ${leaderboardMode==='earners'
-       ? '৳' + u.boostedVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-       : Math.round(u.boostedVal).toLocaleString('en-US') + ' Refs'}
-    </span>
+ const draw = (rows) => {
+  const sorted = [...rows].map(u => ({
+   name: u.name || 'Member',
+   val: Number(u[field]||0) * (leaderboardMode==='earners'?BOOST_MULTIPLIER:1)
+  })).sort((a,b) => b.val - a.val).slice(0,10);
+  list.innerHTML = sorted.map((u,i) => `<div class="royal-card p-3 flex justify-between items-center">
+   <div class="flex items-center gap-3">
+    <span class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-black ${i<3?'bg-amber-400 text-[#052e23]':'bg-emerald-900 text-emerald-200'}">${i+1}</span>
+    <p class="text-xs font-bold">${u.name}</p>
    </div>
-  `).join('');
+   <span class="text-xs font-black text-amber-300">${leaderboardMode==='earners'?'৳'+u.val.toLocaleString():u.val+' Refs'}</span>
+  </div>`).join('');
  };
-
- const q = query(collection(db, "users"), orderBy(field, "desc"), limit(10));
- getDocs(q)
-  .then(snap => {
-   const docs = snap.docs.map(d => d.data());
-   drawRows(docs.length ? docs : fallbackUsers);
-  })
-  .catch(() => {
-   const merged = userData ? [userData, ...fallbackUsers] : fallbackUsers;
-   drawRows(merged);
-  });
+ getDocs(query(collection(db,"users"), orderBy(field,"desc"), limit(10)))
+  .then(s => draw(s.docs.length ? s.docs.map(d=>d.data()) : fallback))
+  .catch(() => draw(fallback));
 }
 
-/* EARNING HISTORY & NOTIFICATIONS */
-function renderEarningsAndNotifs() {
- const eh = $('earning-history-list');
- const history = userData?.earningsHistory || [];
- if (eh) {
-  eh.innerHTML = history.length ? [...history].reverse().slice(0,20).map(item => `
-   <div class="flex justify-between items-center bg-slate-950/60 p-2.5 rounded-xl border border-white/5">
-    <div>
-     <p class="text-[11px] font-bold">${item.source}</p>
-     <p class="text-[9px] text-slate-400">${item.note || ''}</p>
-    </div>
-    <span class="text-xs font-black text-emerald-400">+৳${Number(item.amount||0).toFixed(0)}</span>
-   </div>
-  `).join('') : '<p class="text-xs text-slate-400 text-center py-3">এখনো কোনো আয়ের রেকর্ড নেই।</p>';
- }
-
- const notifs = userData?.notifications || [];
- const unread = notifs.some(n => !n.read);
- $('notif-dot')?.classList.toggle('hidden', !unread);
- const nl = $('notif-list');
- if (nl) {
-  nl.innerHTML = notifs.length ? [...notifs].reverse().slice(0,20).map(n => `
-   <div class="bg-slate-950/70 p-3 rounded-xl border border-white/10">
-    <p class="text-xs font-black text-cyan-300">${n.title}</p>
-    <p class="text-[10px] text-slate-300 mt-0.5">${n.body}</p>
-   </div>
-  `).join('') : '<p class="text-xs text-slate-400 text-center py-4">কোনো নতুন নোটিফিকেশন নেই।</p>';
- }
-}
-
-window.toggleNotifications = (open) => {
- $('notif-drawer').classList.toggle('hidden', !open);
- if (window.lucide) lucide.createIcons();
-};
-
-/* ADS */
+/* ADS BOOSTER (20 ads = 1 full day, 7 days required) */
 window.showSingleAdSlot = async () => {
  if (!userData || adCooldown) return;
  const today = new Date().toDateString();
  const isNewDay = userData.lastDate !== today;
- const count = isNewDay ? 0 : (userData.singleAdCount || 0);
- if (count >= 20) return alertUser("আজকের ২০টি অ্যাড দেখা শেষ!");
+ const prevCount = isNewDay ? 0 : (userData.singleAdCount || 0);
+ if (prevCount >= DAILY_ADS_GOAL) return alertUser("আজকের ২০টি অ্যাড দেখা শেষ!");
  if (typeof window.show_11501929 !== "function") return alertUser("Ad loading...");
 
  try {
   await window.show_11501929();
-  await updateDoc(doc(db, "users", uid), {
+  const nextCount = prevCount + 1;
+  const completedDayToday = nextCount >= DAILY_ADS_GOAL;
+
+  const payload = {
    lastDate: today,
-   singleAdCount: isNewDay ? 1 : increment(1),
+   singleAdCount: nextCount,
    totalTasksCompleted: increment(1),
    tasksDone: isNewDay ? [] : (userData.tasksDone || [])
-  });
-  await creditReward(30, "Ads Booster", "Video Ad");
-  adCooldown = true;
-  $('mega-ad-btn').disabled = true;
+  };
+  if (completedDayToday) {
+   payload.adBoosterDays = arrayUnion(today);
+  }
+
+  await updateDoc(doc(db, "users", uid), payload);
+  await creditReward(30, "Ads Booster", `Ad ${nextCount}/${DAILY_ADS_GOAL}`);
+  if (completedDayToday) {
+   alertUser("🎉 অভিনন্দন! আজকের ২০টি অ্যাড পূর্ণ হয়েছে — ১ দিনের Ads Booster কাউন্ট যুক্ত হয়েছে!");
+  }
+  adCooldown = true; $('mega-ad-btn').disabled = true;
   setTimeout(() => { adCooldown = false; $('mega-ad-btn').disabled = false; }, 30000);
- } catch (e) {
-  alertUser("Ad failed. Try again.");
- }
+ } catch { alertUser("Ad failed. Try again."); }
 };
 
-/* WITHDRAW HISTORY */
-let historyRecords = [];
-let historyVisible = 40;
+/* WITHDRAW HISTORY & SUBMIT */
+let historyRecords = [], historyVisible = 30;
 function renderWithdrawHistory() {
  if (!historyRecords.length) {
-  const methods = ['Bkash','Nagad'];
-  const prefixes = ['017','019','018','016','013','015'];
-  for (let i = 0; i < 600; i++) {
-   historyRecords.push({
-    method: methods[i % 2],
-    number: `${prefixes[i % prefixes.length]}****${1000 + ((i * 73) % 8999)}`,
-    amount: 500 + ((i * 137) % 4500),
-    time: i === 0 ? 'Last 1 min' : `${i * 4} min ago`
-   });
-  }
+  const m = ['Bkash','Nagad'], p = ['017','019','018','016','013'];
+  for (let i=0;i<200;i++) historyRecords.push({
+   method:m[i%2], number:`${p[i%5]}****${1000+((i*73)%8999)}`,
+   amount:500+((i*137)%4500), time:i===0?'Last 1 min':`${i*4} min ago`
+  });
  }
- const box = $('sample-withdraw-history');
- if (!box) return;
- box.innerHTML = historyRecords.slice(0, historyVisible).map(r => `
-  <div class="flex justify-between items-center bg-slate-950/60 p-2.5 rounded-xl border border-emerald-500/15">
-   <div>
-    <p class="text-[11px] font-bold">${r.method} <span class="text-slate-400 font-mono">(${r.number})</span></p>
-    <p class="text-[9px] text-emerald-300">Approved • ${r.time}</p>
-   </div>
-   <span class="text-xs font-black text-emerald-400">৳${r.amount.toLocaleString()}.00</span>
-  </div>
- `).join('');
- $('history-more').style.display = historyVisible >= historyRecords.length ? 'none' : 'block';
+ $('sample-withdraw-history').innerHTML = historyRecords.slice(0,historyVisible).map(r => `
+  <div class="flex justify-between items-center bg-black/40 p-2.5 rounded-xl border border-emerald-500/20">
+   <div><p class="text-[11px] font-bold">${r.method} <span class="text-emerald-200/70 font-mono">(${r.number})</span></p>
+   <p class="text-[9px] text-emerald-300">Approved • ${r.time}</p></div>
+   <span class="text-xs font-black text-amber-300">৳${r.amount.toLocaleString()}.00</span>
+  </div>`).join('');
 }
-window.loadMoreHistory = () => { historyVisible = Math.min(historyRecords.length, historyVisible + 40); renderWithdrawHistory(); };
+window.loadMoreHistory = () => { historyVisible += 30; renderWithdrawHistory(); };
 
 window.submitWithdraw = async () => {
  if (!userData) return;
  const amount = parseFloat($('amt').value);
  const number = $('num').value.trim();
  const method = $('gateway').value;
+ const refs = userData.totalRefer || 0;
+ const adDays = getAdBoosterDaysCount();
+
  if (!amount || amount < 500) return alertUser("মিনিমাম ৫০০ টাকা প্রয়োজন।");
  if (!/^(01)[3-9]\d{8}$/.test(number)) return alertUser("সঠিক ১১ সংখ্যার নম্বর দিন।");
  if (amount > Number(userData.balance || 0)) return alertUser("পর্যাপ্ত ব্যালেন্স নেই।");
- if ((userData.totalRefer || 0) < 15) return alertUser(`অন্তত ১৫টি Referral প্রয়োজন (${userData.totalRefer||0}/15)`);
+
+ // Condition 1: 10 referrals required
+ if (refs < REQUIRED_REFERS) {
+  return alertUser(`ক্যাশ আউট চালু করতে অন্তত ১০টি রেফার প্রয়োজন (${refs}/10)`);
+ }
+ // Condition 2: Hidden check — revealed & enforced only AFTER 10 referrals (20 ads/day x 7 days)
+ if (adDays < REQUIRED_AD_BOOSTER_DAYS) {
+  return alertUser(`উইথড্র ভেরিফিকেশনের জন্য প্রতিদিন ২০টি করে অ্যাড দেখে মিনিমাম ৭ দিন Ads Booster পূর্ণ করতে হবে (${adDays}/7 দিন সম্পন্ন)।`);
+ }
 
  try {
   await updateDoc(doc(db, "users", uid), { balance: increment(-amount) });
   await addDoc(collection(db, "withdrawals"), { uid, amount, number, method, status: "Pending", time: serverTimestamp() });
   alertUser("Withdraw request জমা হয়েছে (Pending)।");
   $('amt').value = ''; $('num').value = '';
- } catch (e) {
-  alertUser("সাবমিট ব্যর্থ হয়েছে।");
- }
+ } catch { alertUser("সাবমিট ব্যর্থ হয়েছে।"); }
 };
 
 /* RENDER ALL */
+function renderEarningsAndNotifs() {
+ const history = userData?.earningsHistory || [];
+ $('earning-history-list').innerHTML = history.length ? [...history].reverse().slice(0,20).map(item => `
+  <div class="flex justify-between items-center bg-black/40 p-2.5 rounded-xl border border-amber-400/15">
+   <div><p class="text-[11px] font-bold">${item.source}</p><p class="text-[9px] text-emerald-200/70">${item.note||''}</p></div>
+   <span class="text-xs font-black text-amber-300">+৳${Number(item.amount||0).toFixed(0)}</span>
+  </div>`).join('') : '<p class="text-xs text-emerald-200/60 text-center py-3">এখনো কোনো আয়ের রেকর্ড নেই।</p>';
+
+ const notifs = userData?.notifications || [];
+ $('notif-dot')?.classList.toggle('hidden', !notifs.some(n => !n.read));
+ $('notif-list').innerHTML = notifs.length ? [...notifs].reverse().slice(0,20).map(n => `
+  <div class="bg-black/45 p-3 rounded-xl border border-amber-400/20">
+   <p class="text-xs font-black text-amber-300">${n.title}</p>
+   <p class="text-[10px] text-emerald-100 mt-0.5">${n.body}</p>
+  </div>`).join('') : '<p class="text-xs text-emerald-200/60 text-center py-4">কোনো নতুন নোটিফিকেশন নেই।</p>';
+}
+window.toggleNotifications = (open) => { $('notif-drawer').classList.toggle('hidden', !open); };
+
 function renderAll() {
  if (!userData) return;
  const bal = Number(userData.balance || 0).toFixed(2);
- $('top-bal').innerText = bal;
- $('home-bal').innerText = bal;
- $('u-name').innerText = userData.name || "FULL CASH USER";
+ $('top-bal').innerText = bal; $('home-bal').innerText = bal;
+ $('u-name').innerText = userData.name || "মানি মেকার সদস্য";
  $('u-id').innerText = "ID: " + uid;
 
  const refs = userData.totalRefer || 0;
- const refBonusText = "৳" + (refs * REFERRAL_BONUS);
+ const adDays = getAdBoosterDaysCount();
+ const todayAds = getTodayAdCount();
  $('stat-ref').innerText = refs;
- $('stat-earn').innerText = refBonusText;
- if ($('ref-page-count')) $('ref-page-count').innerText = refs;
- if ($('ref-page-bonus')) $('ref-page-bonus').innerText = refBonusText;
+ $('stat-earn').innerText = "৳" + (refs * REFERRAL_BONUS);
+ $('ref-page-count').innerText = refs;
+ $('ref-page-bonus').innerText = "৳" + (refs * REFERRAL_BONUS);
 
- const refPct = Math.min(100, Math.round((refs / 15) * 100));
- if ($('ref-goal-text')) $('ref-goal-text').innerText = `${refs} / 15 Refs`;
- if ($('ref-goal-bar')) $('ref-goal-bar').style.width = `${refPct}%`;
- if ($('ref-goal-status')) {
-  $('ref-goal-status').innerText = refs >= 15
-   ? 'অভিনন্দন! আপনার ক্যাশ আউট আনলক হয়ে গেছে।'
-   : `ক্যাশ আউট চালু করতে আর মাত্র ${15 - refs}টি রেফার প্রয়োজন।`;
-  $('ref-goal-status').className = `text-[9px] mt-1.5 font-semibold ${refs >= 15 ? 'text-emerald-400' : 'text-amber-300'}`;
+ // 10 Referral Progress
+ $('ref-goal-text').innerText = `${refs} / ${REQUIRED_REFERS} Refs`;
+ $('ref-goal-bar').style.width = `${Math.min(100, Math.round((refs / REQUIRED_REFERS) * 100))}%`;
+ $('ref-goal-status').innerText = refs >= REQUIRED_REFERS
+  ? 'অভিনন্দন! আপনার ১০টি রেফার পূর্ণ হয়েছে।'
+  : `ক্যাশ আউট চালু করতে আর মাত্র ${REQUIRED_REFERS - refs}টি রেফার প্রয়োজন।`;
+
+ // HIDDEN 7-DAY ADS BOOSTER LOGIC: Show ONLY when refs >= 10
+ const showHiddenAdLogic = refs >= REQUIRED_REFERS;
+ $('ref-hidden-ad-box')?.classList.toggle('hidden', !showHiddenAdLogic);
+ $('wallet-hidden-ad-box')?.classList.toggle('hidden', !showHiddenAdLogic);
+ if (showHiddenAdLogic) {
+  const adPct = Math.min(100, Math.round((adDays / REQUIRED_AD_BOOSTER_DAYS) * 100));
+  const msg = adDays >= REQUIRED_AD_BOOSTER_DAYS
+   ? '✅ ৭ দিন (প্রতিদিন ২০টি করে) Ads Booster ভেরিফিকেশন সম্পন্ন! এখন ক্যাশ আউট করতে পারবেন।'
+   : `আজকের অ্যাড: ${todayAds}/${DAILY_ADS_GOAL} • আরও ${REQUIRED_AD_BOOSTER_DAYS - adDays} দিন পূর্ণ করুন।`;
+  ['ref','wallet'].forEach(prefix => {
+   $(`${prefix}-ad-days-text`).innerText = `${adDays} / ${REQUIRED_AD_BOOSTER_DAYS} দিন`;
+   $(`${prefix}-ad-days-bar`).style.width = `${adPct}%`;
+   $(`${prefix}-ad-days-status`).innerText = msg;
+  });
  }
- [5, 10, 15].forEach(n => {
-  const el = $('ms-' + n);
-  if (!el) return;
-  if (refs >= n) {
-   el.classList.remove('opacity-60', 'border-white/10');
-   el.classList.add('border-emerald-400/50', 'bg-emerald-500/10');
-  }
- });
 
  const tasksTotal = userData.totalTasksCompleted || 0;
  $('tasks-done-total').innerText = `${tasksTotal} Tasks Done`;
-
  const lvl = getLevelInfo(tasksTotal);
- const hLvl = $('header-level');
- hLvl.className = `text-[9px] font-black px-2 py-0.5 rounded-full border ${lvl.cls}`;
- hLvl.innerText = lvl.name;
+ $('header-level').className = `text-[9px] font-black px-2 py-0.5 rounded-full border ${lvl.cls}`;
+ $('header-level').innerText = lvl.name;
  $('header-streak').innerText = `🔥 ${userData.streakCount || 0}d`;
- $('level-caption').innerText = `Level: ${lvl.name} (Boost +${Math.round(lvl.bonus*100)}%)`;
+ $('level-caption').innerText = `লেভেল: ${lvl.name} (+${Math.round(lvl.bonus*100)}% বুস্ট)`;
  $('level-progress-text').innerText = `${tasksTotal} / ${lvl.next} Tasks`;
  $('level-bar').style.width = `${lvl.pct}%`;
 
- const today = new Date().toDateString();
- const adCount = userData.lastDate === today ? (userData.singleAdCount || 0) : 0;
- $('single-ad-count').innerText = `${adCount} / 20`;
+ $('single-ad-count').innerText = `${todayAds} / ${DAILY_ADS_GOAL}`;
 
  renderStreakGrid();
  renderBadges();
@@ -1209,68 +1107,47 @@ window.navTo = (pageId) => {
  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === pageId));
  if (pageId === 'wallet-page') renderWithdrawHistory();
  if (pageId === 'spin-page') drawWheel();
+ if (pageId === 'bonus-page') initScratchCard();
  if (pageId === 'leaderboard-page') renderLeaderboard();
  if (window.lucide) lucide.createIcons();
 };
 
 window.copyLink = async () => {
- const txt = $('ref-link').innerText;
- try { await navigator.clipboard.writeText(txt); alertUser("Referral Link কপি হয়েছে!"); }
+ try { await navigator.clipboard.writeText($('ref-link').innerText); alertUser("Referral Link কপি হয়েছে!"); }
  catch { alertUser("Copy করা যায়নি।"); }
 };
-
 window.shareRefTelegram = () => {
  const link = $('ref-link').innerText;
- const text = encodeURIComponent("🔥 Full Cash Money-তে জয়েন করুন এবং প্রতি রেফারে ৳১০০ + ডেইলি স্পিন ও অ্যাড দেখে ইনকাম করুন!\n\nএখনই জয়েন করুন:");
- const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${text}`;
- openTelegram(shareUrl);
+ const text = encodeURIComponent("👑 মানি মেকার-তে জয়েন করুন এবং প্রতি রেফারে ৳১০০ + ডেইলি স্পিন, স্ক্র্যাচ কার্ড ও অ্যাড দেখে ইনকাম করুন!\n\nএখনই জয়েন করুন:");
+ openTelegram(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${text}`);
 };
 
 async function init() {
  tg?.expand();
  $('ref-link').innerText = `https://t.me/fullcashmoneyBot/app?startapp=${uid}`;
- renderWithdrawHistory();
- drawWheel();
-
+ renderWithdrawHistory(); drawWheel();
  const referrerId = extractReferrerId();
- const userName = tg?.initDataUnsafe?.user?.first_name || "Cash Member";
+ const userName = tg?.initDataUnsafe?.user?.first_name || "মানি মেকার সদস্য";
  const userRef = doc(db, "users", uid);
-
  try {
   const snap = await getDoc(userRef);
-  const isNewUser = !snap.exists();
-
-  if (isNewUser) {
+  if (!snap.exists()) {
    await setDoc(userRef, {
-    uid,
-    name: userName,
-    referredBy: referrerId,
-    balance: 100,
-    totalRefer: 0,
-    singleAdCount: 0,
-    totalTasksCompleted: 0,
-    streakCount: 0,
-    tasksDone: [],
-    joinedBonus: [],
+    uid, name: userName, referredBy: referrerId, balance: 100,
+    totalRefer: 0, singleAdCount: 0, totalTasksCompleted: 0, streakCount: 0,
+    tasksDone: [], joinedBonus: [], adBoosterDays: [],
     earningsHistory: [],
-    notifications: [{ id: 1, title: "Welcome!", body: "৳100 ওয়েলকাম বোনাস পেয়েছেন।", read: false }],
-    lastDate: new Date().toDateString(),
-    joinedAt: serverTimestamp()
+    notifications: [{ id: 1, title: "স্বাগতম!", body: "মানি মেকার-তে ৳১০০ ওয়েলকাম বোনাস পেয়েছেন।", read: false }],
+    lastDate: new Date().toDateString(), joinedAt: serverTimestamp()
    });
-
    await processReferralIfNeeded(referrerId, userName);
   }
-
-  onSnapshot(userRef, s => {
-   if (s.exists()) { userData = s.data(); renderAll(); }
-  });
- } catch (e) {
-  console.warn("Firestore init error:", e);
-  userData = { uid, name: userName, balance: 100, totalRefer: 0, totalTasksCompleted: 0, streakCount: 0 };
+  onSnapshot(userRef, s => { if (s.exists()) { userData = s.data(); renderAll(); } });
+ } catch {
+  userData = { uid, name: userName, balance: 100, totalRefer: 0, totalTasksCompleted: 0, streakCount: 0, adBoosterDays: [] };
   renderAll();
  }
 }
-
 init();
 </script>
 </body>
